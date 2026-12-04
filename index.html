@@ -436,8 +436,7 @@ footer b{color:#fff}
         <div class="lg" id="lgMeta"></div><div class="chart" id="dayMeta"></div></div>
     </div>
     <div class="grid" style="grid-template-columns:1fr;margin-bottom:22px">
-      <div class="card"><div class="head"><div><h3>Reproducciones de video · campaña global y por objetivo</h3><div class="sub">Barras: reproducciones por objetivo (video play actions) · Línea: total de la campaña</div></div>
-        <div class="seg" id="segVP"><button class="on" data-v="g">Campaña global</button><button data-v="Alcance">Alcance</button><button data-v="Interacción">Interacción</button></div></div>
+      <div class="card"><div class="head"><div><h3>Reproducciones de video por objetivo</h3><div class="sub">Reproducciones diarias de los videos de Meta en cada objetivo, desde que empezaron a pautarse. El detalle por Facebook e Instagram está más abajo, en el análisis por objetivo y plataforma.</div></div></div>
         <div class="kp lt" id="vpKp"></div><div class="lg" id="lgVP"></div><div class="chart" id="dayVP"></div></div>
     </div>
     <div class="ctrl"><div class="tt"><img id="mgLogo" src="img/logo_fb.png" alt="">Análisis diario por objetivo y plataforma</div>
@@ -528,7 +527,7 @@ footer b{color:#fff}
   </section>
 
   <footer>
-    <div id="upd"></div><div style="opacity:.6;font-size:10px">Versión del dashboard: <span id="ttVer"></span></div>
+    <div id="upd"></div>
     <div><b>Documento confidencial</b> · Elaborado por CCCP UM Nicaragua para Tip-Top. Prohibida su distribución sin autorización.</div>
   </footer>
 </div>
@@ -536,7 +535,7 @@ footer b{color:#fff}
 <nav class="dock" id="dock"></nav>
 
 <script>
-window.TT_VER = '5 dic · v7';
+window.TT_VER = '5 dic · v8';
 window.addEventListener('error', function(e){
   var b = document.getElementById('ttErr'); if(!b){ b = document.createElement('div'); b.id='ttErr';
   b.style.cssText='position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99;background:#fff;color:#8E0408;border:2px solid #FFD200;border-radius:12px;padding:8px 14px;font:600 12px Montserrat,sans-serif;max-width:90vw;box-shadow:0 8px 20px rgba(0,0,0,.3)';
@@ -603,7 +602,7 @@ function bindTips(root){ root.querySelectorAll('[data-tip]').forEach(el=>{ el.ad
 const trow = (c,l,v) => `<div class="tr"><span><i style="background:${c}"></i>${l}</span><b>${v}</b></div>`;
 
 /* ---------- Gráficos ---------- */
-function nice(m){ if (m<=0) return 1; const p = Math.pow(10, Math.floor(Math.log10(m))), f = m/p; return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p; }
+function nice(m){ if (m<=0) return 1; const p = Math.pow(10, Math.floor(Math.log10(m))), f = m/p; return ([1,1.2,1.6,2,2.4,3,4,5,6,8,10].find(x=>f<=x+1e-9))*p; }
 function legend(el, items){ el.innerHTML = items.map(i=>`<span><i class="${i.line?'ln':''}" style="background:${i.c}"></i>${i.n}</span>`).join(''); }
 
 function combo(el, o){
@@ -766,8 +765,8 @@ const IMG = (src, label) => src ? `<img src="${src}" alt="" referrerpolicy="no-r
 (function(){
   $('#pl').innerHTML = `<img class="logo" src="img/logo.png" alt="Tip-Top"><span class="sep"></span>` + [LOGO.fb, LOGO.ig, LOGO.yt, LOGO.gdn].map(l=>`<span class="ic">${l}</span>`).join('');
   $('#eb').innerHTML = `Pollo Entero sabor Gravy · Facebook · Instagram · YouTube · Display · Nicaragua<br>${fd(D.inicio)} – ${fd(D.actualizado)} ${D.actualizado.slice(0,4)}`;
-  const navI = sum(D.meta.cre.filter(c=>/NAVIDAD/.test(c.anuncio)),'inter');
-  $('#lead').innerHTML = `Con <b>${new Set(G.map(r=>r.f)).size}</b> días en Display, <b>${new Set(Y.map(r=>r.f)).size}</b> en YouTube y <b>${new Set(M.map(r=>r.f)).size}</b> en Meta, la campaña suma <b>${n(imp.meta+imp.yt+imp.gdn)}</b> impresiones con una inversión de <b>${usd(invT)}</b>. YouTube acumula <b>${n(views)}</b> vistas y la pieza navideña lidera Meta con <b>${n(navI)}</b> interacciones.`;
+  const navI = sum(D.meta.cre.filter(c=>/NAVIDAD/.test(c.anuncio)),'inter'), navTop = sum(D.meta.cre.filter(c=>/NAVIDAD/.test(c.anuncio) && !/VRS/.test(c.anuncio)),'inter');
+  $('#lead').innerHTML = `Con <b>${new Set(G.map(r=>r.f)).size}</b> días en Display, <b>${new Set(Y.map(r=>r.f)).size}</b> en YouTube y <b>${new Set(M.map(r=>r.f)).size}</b> en Meta, la campaña suma <b>${n(imp.meta+imp.yt+imp.gdn)}</b> impresiones con una inversión de <b>${usd(invT)}</b>. YouTube acumula <b>${n(views)}</b> vistas y el video <b>“Qué bien sabe la Navidad”</b> lidera Meta con <b>${n(navTop)}</b> interacciones (<b>${n(navI)}</b> junto con su versión 2).`;
   $('#tiltSt').innerHTML = `<b>${n(inter)}</b><span>interacciones en Meta</span>`;
   const spark = (vals, c) => { const W = 160, H = 42, mx = Math.max(...vals), st = W/(vals.length-1);
     const pts = vals.map((v,i)=>[i*st, H-4-(H-8)*v/(mx||1)]);
@@ -862,20 +861,14 @@ function drawMeta(){
 
 /* ---------- Meta: reproducciones de video global y por objetivo ---------- */
 function drawVP(){
-  const sel = getVP(), objs = sel==='g' ? ['Alcance','Interacción'] : [sel];
-  const day = (d,o,p) => sum(M.filter(x=>x.f===d && x.obj===o && (!p || x.plat===p)), 'repro');
-  let ser;
-  if (sel==='g') ser = objs.map(o=>({n:o, c:o==='Alcance'?C.alc:C.int, vals:mDays.map(d=>day(d,o))}));
-  else ser = [['Facebook',C.fb],['Instagram',C.ig]].map(([p,c])=>({n:p, c, vals:mDays.map(d=>day(d,sel,p))}));
-  const tot = mDays.map((_,i)=>sum(ser, s=>s.vals[i]));
-  const all = sum(M,'repro'), a = sum(M.filter(r=>r.obj==='Alcance'),'repro'), it = sum(M.filter(r=>r.obj==='Interacción'),'repro');
-  const th = sum(M.filter(r=>objs.includes(r.obj)),'thru'), rp = sum(M.filter(r=>objs.includes(r.obj)),'repro');
-  $('#vpKp').innerHTML = `<span>Campaña global<b>${k(all)}</b></span><span>Alcance<b>${k(a)}</b></span><span>Interacción<b>${k(it)}</b></span><span>ThruPlay ${sel==='g'?'global':sel.toLowerCase()}<b>${k(th)}</b></span><span>ThruPlay / reproducciones<b>${rp?pct(th/rp,1):'—'}</b></span>`;
-  const mk = mDays.findIndex(d=>d.slice(5,7)==='12');
-  legend($('#lgVP'), ser.concat([{n:sel==='g'?'Total campaña':'Total '+sel.toLowerCase(), c:C.cafe, line:true}]));
-  combo($('#dayVP'), {labels:mDays.map(fd), series:ser, stacked:true, fmt:k, fmtTip:n, line:{n:'Total', c:C.cafe, vals:tot, fmt:k, fmtTip:n}, h:280, mark:mk>0?mk:null, markLabel:'Diciembre'});
+  const days = mDays.filter(d=>sum(M.filter(x=>x.f===d),'repro')>0);
+  const ser = [['Alcance',C.alc],['Interacción',C.int]].map(([o,c])=>({n:o, c, vals:days.map(d=>sum(M.filter(x=>x.f===d && x.obj===o),'repro'))}));
+  const all = sum(M,'repro'), a = sum(M.filter(r=>r.obj==='Alcance'),'repro'), it = sum(M.filter(r=>r.obj==='Interacción'),'repro'), th = sum(M,'thru');
+  $('#vpKp').innerHTML = `<span>Total de reproducciones<b>${n(all)}</b></span><span>Objetivo alcance<b>${n(a)}</b></span><span>Objetivo interacción<b>${n(it)}</b></span><span>Vistas completas (ThruPlay)<b>${n(th)}</b></span>`;
+  const mk = days.findIndex(d=>d.slice(5,7)==='12');
+  legend($('#lgVP'), ser);
+  combo($('#dayVP'), {labels:days.map(fd), series:ser, stacked:false, fmt:k, fmtTip:n, h:280, mark:mk>0?mk:null, markLabel:'Diciembre'});
 }
-const getVP = seg('#segVP', drawVP);
 
 /* ---------- Meta: objetivo × plataforma ---------- */
 function drawMG(){
