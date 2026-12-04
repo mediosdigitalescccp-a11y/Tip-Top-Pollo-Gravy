@@ -297,7 +297,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}
 .fnd{position:relative;display:flex;flex-direction:column;padding:22px 22px 18px}
 .fnd:before{content:"";position:absolute;left:22px;right:22px;top:0;height:4px;background:var(--c);border-radius:0 0 4px 4px}
 .fnd small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--c);text-align:center}
-.fnd p{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--cafe);text-align:justify;hyphens:auto}
+.fnd p{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--cafe);text-align:justify;hyphens:none}
 .fnd .op{margin-top:auto;padding-top:12px;border-top:1px dashed var(--linea);font-size:12.5px;color:var(--cafe2)}
 .fnd .op b{color:var(--c)}
 .fnd p+.op{margin-top:14px}
@@ -375,6 +375,11 @@ footer b{color:#fff}
   .g4{grid-template-columns:minmax(0,1fr)}
   .vid .in{grid-template-columns:1fr 1fr}
 }
+
+/* Textos justificados y sin guiones */
+*{-webkit-hyphens:none!important;hyphens:none!important}
+p,.sub,.note,.ft,.baj,#lead,.lead,.cap,.find p,.fnd p,.dc .in .nt,.vid .in .ft,footer div{text-align:justify;text-align-last:left}
+footer div{text-align:center;text-align-last:center}
 </style>
 </head>
 <body>
@@ -554,7 +559,7 @@ footer b{color:#fff}
 <nav class="dock" id="dock"></nav>
 
 <script>
-window.TT_VER = '5 dic · v14';
+window.TT_VER = '5 dic · v15';
 window.addEventListener('error', function(e){
   var b = document.getElementById('ttErr'); if(!b){ b = document.createElement('div'); b.id='ttErr';
   b.style.cssText='position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99;background:#fff;color:#8E0408;border:2px solid #FFD200;border-radius:12px;padding:8px 14px;font:600 12px Montserrat,sans-serif;max-width:90vw;box-shadow:0 8px 20px rgba(0,0,0,.3)';
@@ -1082,7 +1087,7 @@ const getAudM = seg('#segAudM', drawAud);
   const DOW = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'], gw = {};
   G.filter(r=>r.f<D.actualizado).forEach(r=>{ const w = new Date(r.f+'T12:00:00').getDay(); const o = gw[w] = gw[w] || {c:0,i:0}; o.c += r.clics; o.i += r.imp; });
   const gwBest = Object.entries(gw).sort((a,b)=>b[1].c/b[1].i-a[1].c/a[1].i)[0];
-  const ga = D.gdn.dem.edad.filter(r=>r[0]!=='Sin dato'), gaBest = ga.slice().sort((a,b)=>b[2]/b[1]-a[2]/a[1]).slice(0,2).map(r=>r[0]).sort();
+  const ga = D.gdn.dem.edad.filter(r=>r[0]!=='Sin dato'), gaBest = ga.slice().sort((a,b)=>b[2]/b[1]-a[2]/a[1]).slice(0,2).map(r=>r[0]).sort().map(x=>x.replace('-',' a '));
   const L_ = [
     [C.rojo, 'Alcance e interacción',
       `La campaña de alcance construyó la base de cobertura: <b>${n(rA.alcance)}</b> usuarios con frecuencia de <b>${rA.frec.toFixed(2)}</b> y CPM de <b>${usd(rA.cpm)}</b>. La de interacción, con solo el <b>${pct(cI/(cA+cI),0)}</b> de la inversión de Meta, genera el <b>${pct(iI/(iA+iI),0)}</b> de las interacciones a <b>${usd(cI/iI,4)}</b> por interacción.`,
