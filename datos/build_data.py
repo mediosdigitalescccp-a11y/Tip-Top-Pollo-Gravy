@@ -78,9 +78,12 @@ for r in col(y, 14):
     v = vt.setdefault(g(r, 16), dict(id=g(r, 16), views=0, imp=0, costo=0.0, dias=set()))
     v['views'] += I(g(r, 17)); v['imp'] += I(g(r, 19)); v['costo'] += I(g(r, 17)) * N(g(r, 18)); v['dias'].add(g(r, 14))
 yt_vd = sorted([[g(r,14), g(r,16), I(g(r,17)), I(g(r,19)), round(I(g(r,17))*N(g(r,18)),2)] for r in col(y,14)])
+# Títulos tal como aparecen en el canal de YouTube (Pollo Tip-Top)
+YT_TITULOS = {'6omKnbuT1eo': 'Que bien sabe la Navidad', 'U2xlBwKhSPg': 'Nuevo sabor',
+              '03FzfMuatpI': 'Hack para ser el mejor chef esta temporada', 'np9cANWkb94': 'NUEVO POLLO ENTERO SABOR GRAVY I TIP-TOP🎄'}
 yt_vid = []
 for v in vt.values():
-    d = sorted(v.pop('dias')); v.update(costo=round(v['costo'], 2), desde=d[0], hasta=d[-1]); yt_vid.append(v)
+    d = sorted(v.pop('dias')); v.update(costo=round(v['costo'], 2), desde=d[0], hasta=d[-1], titulo=YT_TITULOS.get(v['id'], 'Video ' + v['id'])); yt_vid.append(v)
 yt_vid.sort(key=lambda v: -v['views'])
 yt_dem = dem(y, 22, 26, 30, 2)
 

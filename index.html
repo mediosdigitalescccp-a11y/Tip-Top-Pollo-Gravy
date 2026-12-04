@@ -121,7 +121,7 @@ img{display:block;max-width:100%}
 .obj i{width:12px;height:12px;border-radius:4px}
 .gd{display:grid;gap:12px;grid-template-columns:repeat(7,minmax(0,1fr))}
 .gd .dc{background:#fff;border:1px solid var(--linea);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.gd .bx{position:relative;height:210px;background:var(--crema2);display:flex;align-items:center;justify-content:center;padding:8px}
+.gd .bx{position:relative;height:210px;background:radial-gradient(circle,rgba(58,26,14,.07) 1px,transparent 1.3px) 0 0/14px 14px,linear-gradient(160deg,#FFFFFF 0%,#F4F1EC 100%);border-bottom:1px solid var(--linea);display:flex;align-items:center;justify-content:center;padding:8px}
 .gd .bx img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 3px 10px rgba(0,0,0,.18)}
 .gd .bx .shp{border:2px dashed #C9AE85;border-radius:4px;background:#fff8;max-width:86%;max-height:86%}
 .gd .in{padding:12px 14px 14px;font-size:12.5px;display:flex;flex-direction:column;gap:3px}
@@ -264,6 +264,7 @@ section{padding:46px 0 8px;scroll-margin-top:10px}
 .vid .ph .pl{position:absolute;left:12px;bottom:12px;background:var(--yt);color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:7px}
 .vid .ph .rk{position:absolute;right:12px;top:12px;background:var(--amarillo);color:var(--rojo2);font-weight:900;font-size:13px;width:30px;height:30px;border-radius:9px;display:grid;place-items:center}
 .vid .in{padding:16px 18px 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;flex:1}
+.vid .in .vt{grid-column:1/-1;font-size:15px;font-weight:800;line-height:1.25;color:var(--cafe)}
 .vid .in .m b{display:block;font-size:17px;font-weight:900}
 .vid .in .m span{font-size:11px;color:var(--cafe2);font-weight:600}
 .vid .in .ft{grid-column:1/-1;font-size:11.5px;color:var(--cafe2);border-top:1px dashed var(--linea);padding-top:9px;line-height:1.4}
@@ -502,7 +503,7 @@ footer b{color:#fff}
   <!-- 7 · AUDIENCIA -->
   <section id="audiencia">
     <div class="sh"><div class="t"><div class="n">07</div><div><h2>Audiencia</h2><p id="audSub">Perfil de los usuarios alcanzados</p></div></div>
-      <div class="seg dark" id="segAud"><button class="on" data-v="meta">Meta</button><button data-v="yt">YouTube</button><button data-v="gdn">Display</button></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><div class="seg dark" id="segAudM"><button class="on" data-v="total">Global</button><button data-v="Alcance">Alcance</button><button data-v="Interacción">Interacción</button></div><div class="seg dark" id="segAud"><button class="on" data-v="meta">Meta</button><button data-v="yt">YouTube</button><button data-v="gdn">Display</button></div></div></div>
     <div class="grid">
       <div class="card"><div class="head"><div><h3>Género</h3><div class="sub" id="audMet1"></div></div></div><div class="body"><div class="donutw" id="audGen"></div></div></div>
       <div class="card"><div class="head"><div><h3>Edad</h3><div class="sub" id="audMet2"></div></div></div><div class="body"><div class="chart" id="audAge"></div></div></div>
@@ -535,7 +536,7 @@ footer b{color:#fff}
 <nav class="dock" id="dock"></nav>
 
 <script>
-window.TT_VER = '5 dic · v5';
+window.TT_VER = '5 dic · v6';
 window.addEventListener('error', function(e){
   var b = document.getElementById('ttErr'); if(!b){ b = document.createElement('div'); b.id='ttErr';
   b.style.cssText='position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99;background:#fff;color:#8E0408;border:2px solid #FFD200;border-radius:12px;padding:8px 14px;font:600 12px Montserrat,sans-serif;max-width:90vw;box-shadow:0 8px 20px rgba(0,0,0,.3)';
@@ -543,7 +544,7 @@ window.addEventListener('error', function(e){
   b.textContent = 'Aviso técnico (' + window.TT_VER + '): ' + (e.message||'error') + (e.filename? ' · ' + e.filename.split('/').pop() + ':' + e.lineno : '');
 });
 </script>
-<script src="datos.js?v=20261205"></script>
+<script src="datos.js?v=20261205b"></script>
 <script>
 (function(){
 const D = window.TT_DATA;
@@ -898,9 +899,9 @@ function drawYt2(){
   gchart($('#y1'), {labels:labs, bars:[{n:'Vistas', c:C.yt, vals:Y.map(r=>r.views)}], line:{n:'Inversión', c:C.cafe, vals:Y.map(r=>r.costo), fmt:x=>'$'+Math.round(x), fmtTip:usd}, fmt:k, lg:$('#lgY1')});
   gchart($('#y2'), {labels:labs, bars:[{n:'Impresiones', c:'#F2994A', vals:Y.map(r=>r.imp)}], line:{n:'Vistas', c:C.yt, vals:Y.map(r=>r.views), fmt:k, fmtTip:n}, fmt:k, lg:$('#lgY2')});
   gchart($('#y3'), {labels:labs, bars:[{n:'Usuarios únicos', c:'#B5121B', vals:Y.map(r=>r.uu)}], line:{n:'Frecuencia', c:C.am==='#FFD200'?'#E0A800':C.am, vals:Y.map(r=>r.uu?r.imp/r.uu:null), fmt:x=>x.toFixed(2), fmtTip:x=>x.toFixed(2)}, fmt:k, lg:$('#lgY3')});
-  const vids = D.yt.videos.map(v=>v.id), VP = [C.yt,'#F2994A','#7A5242','#E0A800'];
+  const vids = D.yt.videos.map(v=>v.id), VT = Object.fromEntries(D.yt.videos.map(v=>[v.id, v.titulo||v.id])), VP = [C.yt,'#F2994A','#7A5242','#E0A800'];
   const days = [...new Set(D.yt.vd.map(r=>r[0]))].sort();
-  gchart($('#y4'), {labels:days.map(fd), bars:vids.map((id,j)=>({n:'Video '+(j+1)+' · '+id, c:VP[j%4], vals:days.map(d=>sum(D.yt.vd.filter(r=>r[0]===d && r[1]===id), r=>r[2]))})), fmt:k, lg:$('#lgY4')});
+  gchart($('#y4'), {labels:days.map(fd), bars:vids.map((id,j)=>({n:VT[id], c:VP[j%4], vals:days.map(d=>sum(D.yt.vd.filter(r=>r[0]===d && r[1]===id), r=>r[2]))})), fmt:k, lg:$('#lgY4')});
 }
 /* ---------- Display: gráficos adicionales ---------- */
 function drawGdn2(){
@@ -982,8 +983,8 @@ $('#ytVs').innerHTML = `<div class="rw hdr"><div></div><div class="a">Nov</div><
   + `<div class="note" style="margin-top:0">En diciembre el CPV es ${pct(1-(sD.costo/sD.views)/(sN5.costo/sN5.views),0)} menor que en los últimos 5 días de noviembre (${usd(sN5.costo/sN5.views,4)}).</div>`;
 const vids = D.yt.videos, vTot = sum(vids,'views');
 $('#ytVids').innerHTML = vids.map((v,i)=>{ const vtr = v.views/v.imp, bumper = vtr < 0.03;
-  return `<div class="card vid"><a class="ph" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">${IMG(`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, 'Video '+v.id)}<span class="rk">${i+1}</span><span class="pl">▶ Ver video</span></a>
-  <div class="in"><div class="m"><b>${n(v.views)}</b><span>Vistas</span></div><div class="m"><b>${k(v.imp)}</b><span>Impresiones</span></div>
+  return `<div class="card vid"><a class="ph" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">${IMG(`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, v.titulo||('Video '+v.id))}<span class="rk">${i+1}</span><span class="pl">▶ Ver video</span></a>
+  <div class="in"><b class="vt">${v.titulo||v.id}</b><div class="m"><b>${n(v.views)}</b><span>Vistas</span></div><div class="m"><b>${k(v.imp)}</b><span>Impresiones</span></div>
   <div class="m"><b>${pct(vtr)}</b><span>Tasa de vista</span></div><div class="m"><b>${v.views?usd(v.costo/v.views,4):'—'}</b><span>CPV</span></div>
   <div class="ft">${bumper?'Formato de alto alcance: suma impresiones y frecuencia más que vistas.':`Aporta el <b>${v.views/vTot<0.01?'1% o menos':pct(v.views/vTot,0)}</b> de las vistas de la campaña.`} Activo del ${fd(v.desde)} al ${fd(v.hasta)}.</div></div></div>`; }).join('');
 
@@ -1015,8 +1016,9 @@ function drawGdn(){
 /* ---------- 07 Audiencia ---------- */
 const AUD = {meta:{d:D.meta.dem.total, i:1, lab:'Alcance', sub:'Meta · alcance'}, yt:{d:D.yt.dem, i:1, lab:'Vistas', sub:'YouTube · vistas'}, gdn:{d:D.gdn.dem, i:1, lab:'Impresiones', sub:'Display · impresiones'}};
 function drawAud(){
-  const a = AUD[getAud()], dd = a.d, i = a.i;
-  $('#audSub').textContent = 'Perfil de la audiencia · '+a.sub;
+  const src = getAud(), mo = getAudM(), a = AUD[src], dd = src==='meta' ? D.meta.dem[mo] : a.d, i = a.i;
+  $('#segAudM').style.display = src==='meta' ? '' : 'none';
+  $('#audSub').textContent = 'Perfil de la audiencia · '+(src==='meta' ? 'Meta · '+({total:'campaña global',Alcance:'objetivo alcance','Interacción':'objetivo interacción'})[mo]+' · alcance' : a.sub);
   ['#audMet1','#audMet2','#audMet3'].forEach(s=>$(s).textContent = a.lab);
   const gc = {Mujeres:C.rojo, Hombres:C.am, 'Sin dato':'#D9C7B0'};
   const gt = sum(dd.genero, r=>r[i]);
@@ -1033,6 +1035,7 @@ function drawHeat(){
   $('#heat').innerHTML = `<thead><tr><th>Edad</th>${cols.map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>` + ages.map((a,ai)=>`<tr><td>${a}</td>${sh.map(col=>{ const v = col[ai], al = 0.08 + 0.85*v/mx; return `<td class="h" style="background:rgba(200,7,12,${al.toFixed(2)});color:${al>.5?'#fff':'var(--cafe)'}">${pct(v)}</td>`; }).join('')}</tr>`).join('') + '</tbody>';
 }
 const getAud = seg('#segAud', drawAud);
+const getAudM = seg('#segAudM', drawAud);
 
 /* ---------- 08 Aprendizajes ---------- */
 (function(){
