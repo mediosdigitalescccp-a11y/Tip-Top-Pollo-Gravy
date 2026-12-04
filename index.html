@@ -175,6 +175,9 @@ section{padding:46px 0 8px;scroll-margin-top:10px}
 .ctrl .tt img{width:26px;height:26px;border-radius:6px}
 .ctrl .kp{display:flex;gap:18px;flex-wrap:wrap;color:#FFDCC8;font-size:12px;font-weight:600}
 .ctrl .kp b{color:#fff;font-size:15px;font-weight:800;margin-left:4px}
+.kp.lt{display:flex;gap:10px 22px;flex-wrap:wrap;color:var(--cafe2,#7a4a3a);font-size:12px;font-weight:600;margin:4px 0 10px}
+.kp.lt span{background:rgba(200,16,46,.06);border-radius:10px;padding:6px 12px}
+.kp.lt b{display:block;color:var(--cafe,#3a1a10);font-size:17px;font-weight:800}
 .lgo{width:22px;height:22px;border-radius:6px;object-fit:contain;vertical-align:middle}
 .card h3 .lgo{width:20px;height:20px}
 /* Dumbbell */
@@ -375,6 +378,11 @@ footer b{color:#fff}
         <div class="seg" id="segMeta"><button class="on" data-v="imp">Impresiones</button><button data-v="inter">Interacciones</button><button data-v="costo">Inversión</button><button data-v="alc">Alcance</button></div></div>
         <div class="lg" id="lgMeta"></div><div class="chart" id="dayMeta"></div></div>
     </div>
+    <div class="grid" style="grid-template-columns:1fr;margin-bottom:22px">
+      <div class="card"><div class="head"><div><h3>Reproducciones de video · campaña global y por objetivo</h3><div class="sub">Barras: reproducciones por objetivo (video play actions) · Línea: total de la campaña</div></div>
+        <div class="seg" id="segVP"><button class="on" data-v="g">Campaña global</button><button data-v="Alcance">Alcance</button><button data-v="Interacción">Interacción</button></div></div>
+        <div class="kp lt" id="vpKp"></div><div class="lg" id="lgVP"></div><div class="chart" id="dayVP"></div></div>
+    </div>
     <div class="ctrl"><div class="tt"><img id="mgLogo" src="img/logo_fb.png" alt="">Análisis diario por objetivo y plataforma</div>
       <div class="seg dark" id="segMG"><button class="on" data-v="Alcance|Facebook">Alcance · FB</button><button data-v="Alcance|Instagram">Alcance · IG</button><button data-v="Interacción|Facebook">Interacción · FB</button><button data-v="Interacción|Instagram">Interacción · IG</button></div>
       <div class="kp" id="mgKp"></div></div>
@@ -470,7 +478,7 @@ footer b{color:#fff}
 
 <nav class="dock" id="dock"></nav>
 
-<script src="datos.js"></script>
+<script src="datos.js?v=20261204b"></script>
 <script>
 (function(){
 const D = window.TT_DATA;
@@ -782,8 +790,25 @@ function drawMeta(){
   const ser = mCamps.map(c=>({n:c, c:mPal[c], vals:mDays.map(d=>sum(M.filter(x=>x.f===d && campName(x.camp)===c), met))}));
   legend($('#lgMeta'), ser);
   combo($('#dayMeta'), {labels:mDays.map(fd), series:ser, stacked:false, fmt:F, fmtTip:FT, h:270});
-  drawMG();
+  drawMG(); drawVP();
 }
+
+/* ---------- Meta: reproducciones de video global y por objetivo ---------- */
+function drawVP(){
+  const sel = getVP(), objs = sel==='g' ? ['Alcance','Interacción'] : [sel];
+  const day = (d,o,p) => sum(M.filter(x=>x.f===d && x.obj===o && (!p || x.plat===p)), 'repro');
+  let ser;
+  if (sel==='g') ser = objs.map(o=>({n:o, c:o==='Alcance'?C.alc:C.int, vals:mDays.map(d=>day(d,o))}));
+  else ser = [['Facebook',C.fb],['Instagram',C.ig]].map(([p,c])=>({n:p, c, vals:mDays.map(d=>day(d,sel,p))}));
+  const tot = mDays.map((_,i)=>sum(ser, s=>s.vals[i]));
+  const all = sum(M,'repro'), a = sum(M.filter(r=>r.obj==='Alcance'),'repro'), it = sum(M.filter(r=>r.obj==='Interacción'),'repro');
+  const th = sum(M.filter(r=>objs.includes(r.obj)),'thru'), rp = sum(M.filter(r=>objs.includes(r.obj)),'repro');
+  $('#vpKp').innerHTML = `<span>Campaña global<b>${k(all)}</b></span><span>Alcance<b>${k(a)}</b></span><span>Interacción<b>${k(it)}</b></span><span>ThruPlay ${sel==='g'?'global':sel.toLowerCase()}<b>${k(th)}</b></span><span>ThruPlay / reproducciones<b>${rp?pct(th/rp,1):'—'}</b></span>`;
+  const mk = mDays.findIndex(d=>d.slice(5,7)==='12');
+  legend($('#lgVP'), ser.concat([{n:sel==='g'?'Total campaña':'Total '+sel.toLowerCase(), c:C.cafe, line:true}]));
+  combo($('#dayVP'), {labels:mDays.map(fd), series:ser, stacked:true, fmt:k, fmtTip:n, line:{n:'Total', c:C.cafe, vals:tot, fmt:k, fmtTip:n}, h:280, mark:mk>0?mk:null, markLabel:'Diciembre'});
+}
+const getVP = seg('#segVP', drawVP);
 
 /* ---------- Meta: objetivo × plataforma ---------- */
 function drawMG(){
@@ -997,7 +1022,7 @@ function drawDet(){
 const getDet = seg('#segDet', drawDet);
 
 /* ---------- Render ---------- */
-function drawAll(){ drawInv(); drawDumb(); drawMeta(); drawCre(); drawYt(); drawYt2(); drawGdn(); drawGdn2(); drawAud(); drawHeat(); drawDet(); }
+function drawAll(){ [drawInv, drawDumb, drawMeta, drawCre, drawYt, drawYt2, drawGdn, drawGdn2, drawAud, drawHeat, drawDet].forEach(f=>{ try{ f(); }catch(e){ console.error(f.name, e); } }); }
 drawAll();
 let rt; addEventListener('resize', ()=>{ clearTimeout(rt); rt = setTimeout(()=>{ drawInv(); drawMeta(); drawYt(); drawYt2(); drawGdn(); drawGdn2(); drawAud(); drawCre(); }, 150); });
 })();
