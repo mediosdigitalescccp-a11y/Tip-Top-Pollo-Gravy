@@ -535,7 +535,7 @@ footer b{color:#fff}
 <nav class="dock" id="dock"></nav>
 
 <script>
-window.TT_VER = '5 dic · v4';
+window.TT_VER = '5 dic · v5';
 window.addEventListener('error', function(e){
   var b = document.getElementById('ttErr'); if(!b){ b = document.createElement('div'); b.id='ttErr';
   b.style.cssText='position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99;background:#fff;color:#8E0408;border:2px solid #FFD200;border-radius:12px;padding:8px 14px;font:600 12px Montserrat,sans-serif;max-width:90vw;box-shadow:0 8px 20px rgba(0,0,0,.3)';
@@ -1095,26 +1095,17 @@ let rt; addEventListener('resize', ()=>{ clearTimeout(rt); rt = setTimeout(()=>{
 <!-- Decoración navideña -->
 <style>
 .wrap{z-index:1}
-.xm{position:fixed;pointer-events:none;z-index:0;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
-.xm svg{display:block;width:100%;height:auto;overflow:visible}
-.xm.tl{top:-10px;left:-20px;width:250px}.xm.tr{top:-10px;right:-20px;width:250px;transform:scaleX(-1)}
-.xm.bl{bottom:-6px;left:-14px;width:230px}.xm.br{bottom:-6px;right:-14px;width:230px;transform:scaleX(-1)}
+.gv{position:fixed;top:0;bottom:0;z-index:0;pointer-events:none;width:min(120px,calc((100vw - 1280px) / 2 + 16px));background-repeat:repeat-y;background-size:100% auto;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.gv.l{left:0}.gv.r{right:0;transform:scaleX(-1);background-position:0 -210px}
 .gar{position:relative;height:64px;margin:0 -20px -30px;z-index:2;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
 .gar svg{width:100%;height:100%;overflow:visible;display:block}
-.fxm{display:flex;align-items:flex-end;justify-content:center;gap:18px;margin-top:22px}
-.fxm svg{height:110px;width:auto;overflow:visible;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
 .sw{animation:sw 5s ease-in-out infinite alternate;transform-box:view-box}
-.fl{animation:fl 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
-.gl{animation:gl 1.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
 @keyframes sw{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
-@keyframes fl{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.92,1.08) skewX(3deg)}100%{transform:scale(1.04,.95) skewX(-3deg)}}
-@keyframes gl{from{opacity:.55;transform:scale(.92)}to{opacity:.9;transform:scale(1.08)}}
-@media (max-width:1180px){.xm.tl,.xm.tr{width:170px}.xm.bl,.xm.br{width:150px}}
-@media (max-width:900px){.xm{display:none}.gar{height:44px;margin:0 -10px -22px}}
-@media (prefers-reduced-motion:reduce){.sw,.fl,.gl{animation:none}}
+@media (max-width:1370px){.gv{display:none}}
+@media (max-width:900px){.gar{height:44px;margin:0 -10px -22px}}
+@media (prefers-reduced-motion:reduce){.sw{animation:none}}
 </style>
-<div class="xm tl" aria-hidden="true"></div><div class="xm tr" aria-hidden="true"></div>
-<div class="xm bl" aria-hidden="true"></div><div class="xm br" aria-hidden="true"></div>
+<div class="gv l" aria-hidden="true"></div><div class="gv r" aria-hidden="true"></div>
 <script>
 (function(){
   let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
@@ -1151,29 +1142,38 @@ let rt; addEventListener('resize', ()=>{ clearTimeout(rt); rt = setTimeout(()=>{
   function hang(x, y, len, r, col, glit, d){
     return `<g class="sw" style="transform-origin:${x}px ${y}px;animation-delay:${d}s"><line x1="${x}" y1="${y}" x2="${x}" y2="${y+len}" stroke="#E8C66A" stroke-width="1.3"/>${ball(x, y+len+r+r*.3, r, col, glit)}</g>`;
   }
-  function candle(x, base, w, h, d){
-    const top = base-h;
-    return `<g><circle class="gl" style="animation-delay:${d}s" cx="${x}" cy="${top-14}" r="${w*1.6}" fill="url(#xH)"/>
-      <rect x="${x-w/2}" y="${top}" width="${w}" height="${h}" rx="5" fill="url(#xC)"/>
-      <path d="M${x-w/2},${top+4} q${w*.25},-6 ${w*.5},-2 q${w*.25},4 ${w*.5},0 v10 q-3,10 -6,2 q-4,-6 -8,6 q-4,8 -6,-4 z" fill="#FFFDF4" opacity=".9"/>
-      <line x1="${x}" y1="${top}" x2="${x}" y2="${top-7}" stroke="#2B1A10" stroke-width="2"/>
-      <path class="fl" style="animation-delay:${d}s" d="M${x},${top-34} C${x+9},${top-20} ${x+8},${top-7} ${x},${top-5} C${x-8},${top-7} ${x-9},${top-20} ${x},${top-34} z" fill="url(#xF)"/></g>`;
-  }
   const svg = (vb, body) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg">${DEFS}${body}</svg>`;
-  // esquina superior: ramas de pino con esferas colgando
+  // guirnaldas enredadas en los bordes izquierdo y derecho (mosaico vertical continuo)
+  function vGarland(){
+    const P = 420, cx = 60, A = 20, N = 64;
+    const hr = i => { let x = Math.sin((i%N+1)*12.9898)*43758.5453; return x - Math.floor(x); };
+    const sx = (y, ph) => cx + A*Math.sin(2*Math.PI*y/P + ph);
+    let s = '';
+    for (const [ph, j0] of [[0,0],[Math.PI,1000]]){
+      for (let k=-1;k<=1;k++) for (let i=0;i<N;i++){
+        const y = i*P/N + k*P, x = sx(y, ph);
+        for (let m=0;m<5;m++){
+          const r1 = hr(i*7+m+j0), r2 = hr(i*13+m*3+j0+5), r3 = hr(i*5+m*11+j0+9);
+          const ang = r1*Math.PI*2, L = 13+r2*17;
+          s += `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x+Math.cos(ang)*L).toFixed(1)}" y2="${(y+Math.sin(ang)*L*.8+5).toFixed(1)}" stroke="${G[Math.floor(r3*G.length)]}" stroke-width="${(1.7+r2).toFixed(1)}" stroke-linecap="round"/>`;
+        }
+      }
+    }
+    // cinta dorada en espiral
+    let d = '';
+    for (let y=-20;y<=P+20;y+=6){ d += (y===-20?'M':'L') + sx(y, Math.PI/2).toFixed(1)*1 + ' ' + y + ' '; }
+    s += `<path d="${d}" stroke="#7A5000" stroke-width="8" fill="none" opacity=".35"/><path d="${d}" stroke="url(#xRib)" stroke-width="6" fill="none"/>`;
+    // luces
+    [30,95,150,215,265,330,390].forEach((y,i)=>{ const x = sx(y, i%2?0:Math.PI) + (i%2?-6:6);
+      s += `<circle cx="${x}" cy="${y}" r="7" fill="url(#xH)"/><circle cx="${x}" cy="${y}" r="2.4" fill="#FFF3B0"/>`; });
+    // esferas
+    [[sx(60,0),60,13,'xR',1],[sx(185,Math.PI),185,11,'xO',0],[sx(300,0),300,14,'xR',0],[sx(365,Math.PI),365,10,'xO',1]].forEach(([x,y,r,c,gl])=> s += ball(x, y+r*.6, r, c, !!gl));
+    const defs = DEFS.replace('</defs>','<linearGradient id="xRib" x1="0" x2="1"><stop offset="0" stop-color="#C98A00"/><stop offset=".5" stop-color="#FFE680"/><stop offset="1" stop-color="#D9A000"/></linearGradient></defs>');
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 ${P}" width="120" height="${P}">${defs}${s}</svg>`;
+  }
   seed = 11;
-  const top = svg('0 0 250 330',
-    branch([0,10],[235,70],[120,20],26,30) + branch([0,40],[150,170],[50,140],22,22) + branch([20,0],[120,110],[90,30],18,16) +
-    hang(70,52,40,17,'xR',true,0) + hang(150,58,85,22,'xR',false,.8) + hang(212,66,30,13,'xO',false,1.6) + hang(110,120,55,14,'xO',true,.4) +
-    ball(30,46,12,'xR',false) + ball(190,52,9,'xO',false));
-  // esquina inferior: vela con pino y esferas
-  seed = 23;
-  const bot = svg('0 0 230 260',
-    branch([0,250],[220,220],[110,200],26,30) + branch([0,210],[140,170],[70,170],20,18) +
-    candle(118,232,46,110,0) + candle(62,238,30,58,.7) +
-    ball(175,222,22,'xR',true) + ball(30,226,18,'xR',false) + ball(210,238,13,'xO',false) + ball(90,246,12,'xO',true));
-  document.querySelectorAll('.xm.tl,.xm.tr').forEach(e=>e.innerHTML = top);
-  document.querySelectorAll('.xm.bl,.xm.br').forEach(e=>e.innerHTML = bot);
+  const gUri = 'url("data:image/svg+xml,' + encodeURIComponent(vGarland()) + '")';
+  document.querySelectorAll('.gv').forEach(e=>e.style.backgroundImage = gUri);
   // guirnalda sobre la portada
   seed = 41;
   let g = '', W = 1300;
@@ -1182,11 +1182,6 @@ let rt; addEventListener('resize', ()=>{ clearTimeout(rt); rt = setTimeout(()=>{
   const gar = document.createElement('div'); gar.className = 'gar'; gar.setAttribute('aria-hidden','true');
   gar.innerHTML = `<svg viewBox="0 0 1300 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">${DEFS}${g}</svg>`;
   const cv = document.getElementById('inicio'); cv.parentNode.insertBefore(gar, cv);
-  // velas en el pie
-  seed = 5;
-  const f = document.createElement('div'); f.className = 'fxm'; f.setAttribute('aria-hidden','true');
-  f.innerHTML = svg('0 0 300 150', branch([0,145],[300,140],[150,110],22,34) + candle(110,138,34,80,0) + candle(165,140,26,52,.5) + candle(205,141,20,36,1.1) + ball(60,132,16,'xR',true) + ball(255,130,15,'xO',false) + ball(240,146,10,'xR',false));
-  document.querySelector('footer').prepend(f);
   var v=document.getElementById('ttVer'); if(v) v.textContent = window.TT_VER + ' · datos al ' + (window.TT_DATA||{}).actualizado;
 })();
 </script>
