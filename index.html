@@ -25,6 +25,43 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.10;
 .wrap{max-width:1280px;margin:0 auto;padding:0 28px;position:relative}
 img{display:block;max-width:100%}
 
+
+/* ---------- Portada regalo ---------- */
+.gift{position:relative;z-index:1;padding:0!important;margin:0!important;min-height:min(100vh,980px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden;
+  background:radial-gradient(circle at 80% 20%,#E0161B 0,transparent 55%),linear-gradient(160deg,#C8070C 0%,#9A0509 60%,#6E0306 100%)}
+.gift:before{content:"";position:absolute;inset:0;opacity:.14;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='%23FFD200'%3E%3Cpath d='M16 6l1.6 4.4L22 12l-4.4 1.6L16 18l-1.6-4.4L10 12l4.4-1.6z'/%3E%3Ccircle cx='48' cy='44' r='2.2'/%3E%3Ccircle cx='40' cy='14' r='1.2'/%3E%3Ccircle cx='12' cy='50' r='1.2'/%3E%3C/g%3E%3C/svg%3E")}
+.gift .ph{position:relative;min-height:100%}
+.gift .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.gift .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 70%,rgba(110,3,6,.45))}
+.rib{position:absolute;z-index:2;pointer-events:none;background:linear-gradient(90deg,#B07800,#FFE680 22%,#FFD200 45%,#F2B800 70%,#9A6A00);box-shadow:0 0 0 2px rgba(255,240,170,.35) inset,0 6px 18px rgba(0,0,0,.35)}
+.rib.v{top:0;bottom:0;left:calc(50% - 30px);width:60px}
+.rib.h{left:0;right:0;top:36px;height:54px;background:linear-gradient(180deg,#B07800,#FFE680 22%,#FFD200 45%,#F2B800 70%,#9A6A00)}
+.rib:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.10) 0 6px,transparent 6px 14px)}
+.bow{position:absolute;z-index:3;left:50%;top:63px;width:250px;transform:translate(-50%,-56%);pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4))}
+.gift .tx{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:150px clamp(28px,5vw,100px) 110px clamp(56px,5.5vw,110px);color:#fff}
+.gift .tg{position:absolute;z-index:4;left:calc(50% + 250px);top:86px;transform-origin:0 0;animation:tag 4s ease-in-out infinite alternate}
+.gift .tg div{background:#FFF8EC;color:var(--rojo);border-radius:6px 14px 14px 6px;padding:9px 16px 9px 26px;font-size:11px;font-weight:700;line-height:1.4;box-shadow:0 8px 18px rgba(0,0,0,.3);position:relative;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%)}
+.gift .tg div:before{content:"";position:absolute;left:12px;top:50%;width:7px;height:7px;border-radius:50%;background:#9A0509;transform:translateY(-50%)}
+.gift .tg b{display:block;color:var(--cafe);font-weight:800;font-size:12px}
+@keyframes tag{from{transform:rotate(8deg)}to{transform:rotate(14deg)}}
+.gift .lg0{width:78px;height:78px;border-radius:22px;background:#fff;padding:8px;box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.gift .ey{color:var(--amarillo);font-size:13px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.gift h1{font-size:clamp(40px,4.2vw,68px);font-weight:900;line-height:1;letter-spacing:-.02em}
+.gift h1 em{font-style:normal;color:var(--amarillo)}
+.gift .baj{font-size:clamp(16px,1.35vw,21px);color:#FFE3D6;line-height:1.5;max-width:560px}
+.gift .baj b{color:#fff}
+.gift .cta{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--amarillo);color:var(--rojo2);font-weight:900;font-size:17px;padding:16px 34px;border-radius:999px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.3);transition:transform .2s}
+.gift .cta:hover{transform:translateY(-3px)}
+.gift .yr{font-size:clamp(100px,10vw,180px);font-weight:900;line-height:.85;letter-spacing:-.04em;color:var(--amarillo);text-shadow:0 6px 0 #8E0408,0 16px 30px rgba(0,0,0,.35);margin-top:10px}
+@media (max-width:900px){
+  .gift{grid-template-columns:1fr;min-height:0}.gift .ph{height:92vw}
+  .rib.v{left:auto;right:34px;width:44px}.rib.h{top:auto;bottom:auto;top:calc(92vw - 22px);height:44px}
+  .bow{left:auto;right:-44px;top:calc(92vw);width:190px;transform:translate(0,-56%)}
+  .gift .tg{display:none}.gift .tx{padding:46px 96px 50px 22px}.gift .lg0{width:72px;height:72px}
+}
+@media (prefers-reduced-motion:reduce){.gift .tg{animation:none}}
+
 /* ---------- Portada ---------- */
 .cover{margin-top:24px;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;background:linear-gradient(100deg,#7A0306 0%,#B0060B 45%,#C8070C 100%);box-shadow:0 18px 40px rgba(0,0,0,.35);border:3px solid var(--amarillo)}
 .cover .ct{padding:26px 30px;display:flex;flex-direction:column;justify-content:center;gap:8px}
@@ -327,6 +364,24 @@ footer b{color:#fff}
 <div class="prog" id="prog"></div>
 <div class="tip" id="tip"></div>
 
+<section class="gift" id="portada">
+  <div class="ph"><img src="img/portada.jpg" alt="Conocé el nuevo sabor de la Navidad · Pollo Entero sabor Gravy Tip-Top"></div>
+  <div class="rib v"></div><div class="rib h"></div><svg class="bow" viewBox="0 0 250 150" aria-hidden="true"><defs><linearGradient id="bwG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE680"/><stop offset=".5" stop-color="#FFD200"/><stop offset="1" stop-color="#A87200"/></linearGradient><linearGradient id="bwD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C98A00"/><stop offset="1" stop-color="#7A5000"/></linearGradient></defs>
+  <path d="M112 78 L70 148 L88 140 L96 156 L120 86Z" fill="url(#bwD)"/><path d="M138 78 L180 148 L162 140 L154 156 L130 86Z" fill="url(#bwD)"/>
+  <path d="M120 74 C70 20 10 20 18 62 C24 98 80 96 120 82Z" fill="url(#bwG)"/><path d="M114 74 C76 40 40 40 40 60 C42 80 80 82 114 78Z" fill="#B07800" opacity=".45"/>
+  <path d="M130 74 C180 20 240 20 232 62 C226 98 170 96 130 82Z" fill="url(#bwG)"/><path d="M136 74 C174 40 210 40 210 60 C208 80 170 82 136 78Z" fill="#B07800" opacity=".45"/>
+  <rect x="106" y="58" width="38" height="40" rx="12" fill="url(#bwG)" stroke="#A87200" stroke-width="2"/><path d="M114 66 q11 -6 22 0" stroke="#FFF6C0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>
+  <div class="tg"><div><b>Para: Tip-Top</b>De: CCCP UM Nicaragua</div></div>
+  <div class="tx">
+    <img class="lg0" src="img/logo.png" alt="Tip-Top">
+    <span class="ey">Informe de desempeño digital 2026</span>
+    <h1>Pollo Entero <em>sabor Gravy</em></h1>
+    <p class="baj">Campaña <b>Qué bien sabe la Navidad</b> en Facebook, Instagram, YouTube y Display: alcance, interacción, vistas, creativos y audiencia.</p>
+    <a class="cta" href="#inicio">Ver informe ↓</a>
+    <div class="yr">2026</div>
+  </div>
+</section>
+
 <div class="wrap">
   <!-- 0 · PORTADA -->
   <div class="cover" id="inicio"><div class="ct"><span class="eb">Resumen ejecutivo · Tip-Top</span><b>Pollo Entero <em>sabor Gravy</em></b><span class="conf">Confidencial · Propiedad de CCCP UM Nicaragua</span></div><img src="img/banner.jpg" alt="Qué bien sabe la Navidad · Tip-Top"></div>
@@ -480,7 +535,7 @@ footer b{color:#fff}
 <nav class="dock" id="dock"></nav>
 
 <script>
-window.TT_VER = '5 dic · v3';
+window.TT_VER = '5 dic · v4';
 window.addEventListener('error', function(e){
   var b = document.getElementById('ttErr'); if(!b){ b = document.createElement('div'); b.id='ttErr';
   b.style.cssText='position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99;background:#fff;color:#8E0408;border:2px solid #FFD200;border-radius:12px;padding:8px 14px;font:600 12px Montserrat,sans-serif;max-width:90vw;box-shadow:0 8px 20px rgba(0,0,0,.3)';
@@ -727,13 +782,13 @@ const IMG = (src, label) => src ? `<img src="${src}" alt="" referrerpolicy="no-r
 })();
 
 /* ---------- Dock ---------- */
-const SECS = [['inicio','Inicio'],['resumen','Resumen'],['inversion','Inversión'],['meta','Meta'],['creativos','Piezas'],['youtube','YouTube'],['display','Display'],['audiencia','Audiencia'],['aprendizajes','Aprendizajes'],['detalle','Detalle']];
+const SECS = [['portada','Inicio'],['resumen','Resumen'],['inversion','Inversión'],['meta','Meta'],['creativos','Piezas'],['youtube','YouTube'],['display','Display'],['audiencia','Audiencia'],['aprendizajes','Aprendizajes'],['detalle','Detalle']];
 const dock = $('#dock');
 dock.innerHTML = SECS.map(([id,l])=>`<a href="#${id}" data-s="${id}">${svgI(id)}<span>${l}</span></a>`).join('');
 const setOn = id => dock.querySelectorAll('a').forEach(a=>{ const on = a.dataset.s===id; if (on && !a.classList.contains('on')) a.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); a.classList.toggle('on', on); });
 const io = new IntersectionObserver(es=>{ es.forEach(e=>{ if (e.isIntersecting) setOn(e.target.id); }); }, {rootMargin:'-45% 0px -50% 0px'});
 SECS.forEach(([id])=>io.observe(document.getElementById(id)));
-setOn('inicio');
+setOn('portada');
 addEventListener('scroll', ()=>{ const h = document.documentElement; $('#prog').style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'; }, {passive:true});
 
 /* ---------- 01 Resumen ---------- */
