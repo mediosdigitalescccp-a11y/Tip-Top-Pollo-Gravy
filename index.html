@@ -465,11 +465,10 @@ footer b{color:#fff}
     <div class="ctrl crc">
       <div class="cg"><span>Vista</span><div class="seg dark" id="segCreObj"><button class="on" data-v="Global">Global</button><button data-v="Alcance">Objetivo alcance</button><button data-v="Interacción">Objetivo interacción</button></div></div>
       <div class="cg"><span>Plataforma</span><div class="seg dark" id="segCrePlat"><button class="on" data-v="all">Todas</button><button data-v="facebook">Facebook</button><button data-v="instagram">Instagram</button></div></div>
-      <div class="cg"><span>Ordenar por</span><div class="seg dark" id="segCreMet"><button class="on" data-v="imp">Impresiones</button><button data-v="inter">Interacciones</button><button data-v="er">Tasa</button><button data-v="alc">Alcance</button></div></div></div>
+      <div class="cg"><span>Ordenar por</span><div class="seg dark" id="segCreMet"><button class="on" data-v="imp">Impresiones</button><button data-v="inter">Interacciones</button><button data-v="er">Tasa</button></div></div></div>
     <div class="grid" style="grid-template-columns:minmax(0,1fr)">
       <div class="card"><div class="head"><div><h3 class="obj"><i id="creDot"></i><span id="creTit"></span></h3><div class="sub" id="creSub"></div></div></div>
-        <div class="kp lt" id="creKp"></div><div class="ads" id="adsCre"></div>
-        <div class="note" style="margin-top:12px">Alcance por anuncio: el alcance es un dato diario y no se suma entre días ni entre plataformas. En cada anuncio se muestra el alcance de su mejor día en cada plataforma.</div></div>
+        <div class="kp lt" id="creKp"></div><div class="ads" id="adsCre"></div></div>
     </div>
     <div class="grid g2" style="margin-top:18px">
       <div class="card"><div class="head"><div><h3>Ubicaciones</h3><div class="sub" id="ubSub">Impresiones por plataforma de publicación</div></div></div><div class="body"><div class="donutw" id="donUb"></div></div></div>
@@ -548,7 +547,7 @@ footer b{color:#fff}
 <nav class="dock" id="dock"></nav>
 
 <script>
-window.TT_VER = '5 dic · v12';
+window.TT_VER = '5 dic · v13';
 window.addEventListener('error', function(e){
   var b = document.getElementById('ttErr'); if(!b){ b = document.createElement('div'); b.id='ttErr';
   b.style.cssText='position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99;background:#fff;color:#8E0408;border:2px solid #FFD200;border-radius:12px;padding:8px 14px;font:600 12px Montserrat,sans-serif;max-width:90vw;box-shadow:0 8px 20px rgba(0,0,0,.3)';
@@ -949,11 +948,9 @@ function adsOf(obj, plat){
 function adCard(a, i, plat){
   const f = fmtOf(a.n), ub = Object.entries(a.ub).filter(([,v])=>v>0).sort((x,y)=>y[1]-x[1]), t = sum(ub, x=>x[1]) || 1;
   const fb = (a.ub.facebook||0)/t, ig = (a.ub.instagram||0)/t, ot = 1-fb-ig;
-  const rc = Object.entries(a.rc).filter(([,v])=>v>0).sort((x,y)=>y[1]-x[1]).map(([u,v])=>`<span>${(UB[u]||UB.unknown)[0]} <b>${n(v)}</b></span>`).join('');
   return `<div class="ad"><div class="ph">${IMG(a.url, PRETTY(a.n))}<span class="rk">#${i+1}</span>${f==='Video'?`<span class="pv"><svg viewBox="0 0 24 24"><path fill="#fff" d="M8 5v14l11-7z"/></svg></span>`:''}</div>
     <div class="in"><span class="fm" style="background:${FMTC[f]}">${f}</span><div class="nm">${PRETTY(a.n)}</div>
     <div class="kv"><span>Impr.</span><b>${n(a.imp)}</b></div><div class="kv"><span>Interac.</span><b>${n(a.inter)}</b></div><div class="kv"><span>Tasa</span><b>${pct(a.er,2)}</b></div>
-    <div class="rc"><span style="background:none;padding-left:0">Alcance (mejor día):</span>${rc||'<span>—</span>'}</div>
     ${plat==='all'?`<div class="sp" title="Reparto de impresiones"><span style="width:${fb*100}%;background:${C.fb}"></span><span style="width:${ig*100}%;background:${C.ig}"></span><span style="width:${Math.max(ot,0)*100}%;background:#B9A08F"></span></div>
     <div class="spl"><span>FB ${pct(fb,0)}</span>${ot>0.005?`<span>Otras ${pct(ot,0)}</span>`:''}<span>IG ${pct(ig,0)}</span></div>`:''}</div></div>`;
 }
@@ -969,10 +966,8 @@ function drawCre(){
   const ti = sum(L_,'imp'), tin = sum(L_,'inter');
   const mR = M.filter(r=>(obj==='Global'||r.obj===obj) && (plat==='all' || r.plat.toLowerCase()===plat));
   const cpm = sum(mR,'imp') ? sum(mR,'costo')/sum(mR,'imp')*1000 : 0;
-  const rs = D.meta.res[obj==='Global'?'total':obj];
   $('#creSub').textContent = `${L_.length} anuncios con resultados${plat==='all'?' (incluye Threads, WhatsApp y otras ubicaciones de Meta)':''}`;
-  $('#creKp').innerHTML = `<span>Impresiones<b>${n(ti)}</b></span><span>Interacciones<b>${n(tin)}</b></span><span>Tasa de interacción<b>${ti?pct(tin/ti,2):'—'}</b></span>`
-    + (plat==='all' && rs ? `<span>Alcance de la campaña (sin duplicar)<b>${n(rs.alcance)}</b></span>` : '') + `<span>CPM<b>${usd(cpm)}</b></span>`;
+  $('#creKp').innerHTML = `<span>Impresiones<b>${n(ti)}</b></span><span>Interacciones<b>${n(tin)}</b></span><span>Tasa de interacción<b>${ti?pct(tin/ti,2):'—'}</b></span>` + `<span>CPM<b>${usd(cpm)}</b></span>`;
   const ub = {}; D.meta.cre.filter(c=>c.obj===obj && (plat==='all'||c.ubic===plat)).forEach(c=>{ ub[c.ubic] = (ub[c.ubic]||0) + c.imp; });
   $('#ubSub').textContent = 'Impresiones por plataforma · '+OBJN[obj].toLowerCase();
   donut($('#donUb'), Object.entries(ub).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).map(([u,v])=>({n:(UB[u]||UB.unknown)[0], c:(UB[u]||UB.unknown)[1], v, note:n(v)+' impr.'})), {center:k(ti), sub:'impresiones', lab:'Impresiones', size:160});
