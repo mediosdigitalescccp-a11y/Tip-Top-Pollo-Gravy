@@ -213,6 +213,10 @@ section{padding:46px 0 8px;scroll-margin-top:10px}
 .ctrl .tt img{width:26px;height:26px;border-radius:6px}
 .ctrl .kp{display:flex;gap:18px;flex-wrap:wrap;color:#FFDCC8;font-size:12px;font-weight:600}
 .ctrl .kp b{color:#fff;font-size:15px;font-weight:800;margin-left:4px}
+.ctrl.crc{gap:10px;flex-wrap:wrap;justify-content:flex-start}
+.ad .rc{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--cafe2)}
+.ad .rc span{background:rgba(58,26,14,.06);border-radius:8px;padding:3px 7px}
+.ad .rc b{color:var(--cafe);font-weight:800}
 .kp.lt{display:flex;gap:10px 22px;flex-wrap:wrap;color:var(--cafe2,#7a4a3a);font-size:12px;font-weight:600;margin:4px 0 10px}
 .kp.lt span{background:rgba(200,16,46,.06);border-radius:10px;padding:6px 12px}
 .kp.lt b{display:block;color:var(--cafe,#3a1a10);font-size:17px;font-weight:800}
@@ -452,15 +456,18 @@ footer b{color:#fff}
 
   <!-- 4 · CREATIVOS META -->
   <section id="creativos">
-    <div class="sh"><div class="t"><div class="n">04</div><div><h2><img class="lgo" style="width:30px;height:30px;margin-right:8px;background:#fff;border-radius:8px;padding:3px" src="img/logo_meta.png" alt="">Creativos de Meta</h2><p>Separados por objetivo, con su reparto entre plataformas</p></div></div>
-      <div class="seg dark" id="segCreMet"><button class="on" data-v="imp">Ordenar por impresiones</button><button data-v="inter">Interacciones</button><button data-v="er">Tasa</button></div></div>
+    <div class="sh"><div class="t"><div class="n">04</div><div><h2><img class="lgo" style="width:30px;height:30px;margin-right:8px;background:#fff;border-radius:8px;padding:3px" src="img/logo_meta.png" alt="">Creativos de Meta</h2><p>Campaña global, por objetivo y por plataforma</p></div></div></div>
+    <div class="ctrl crc"><div class="seg dark" id="segCreObj"><button class="on" data-v="Global">Global</button><button data-v="Alcance">Objetivo alcance</button><button data-v="Interacción">Objetivo interacción</button></div>
+      <div class="seg dark" id="segCrePlat"><button class="on" data-v="all">Todas las plataformas</button><button data-v="facebook">Facebook</button><button data-v="instagram">Instagram</button></div>
+      <div class="seg dark" id="segCreMet"><button class="on" data-v="imp">Impresiones</button><button data-v="inter">Interacciones</button><button data-v="er">Tasa</button><button data-v="alc">Alcance</button></div></div>
     <div class="grid" style="grid-template-columns:minmax(0,1fr)">
-      <div class="card"><div class="head"><div><h3 class="obj"><i style="background:var(--alc)"></i>Objetivo alcance</h3><div class="sub" id="subAlc"></div></div></div><div class="ads" id="adsAlc"></div></div>
-      <div class="card"><div class="head"><div><h3 class="obj"><i style="background:var(--int)"></i>Objetivo interacción</h3><div class="sub" id="subInt"></div></div></div><div class="ads" id="adsInt"></div></div>
+      <div class="card"><div class="head"><div><h3 class="obj"><i id="creDot"></i><span id="creTit"></span></h3><div class="sub" id="creSub"></div></div></div>
+        <div class="kp lt" id="creKp"></div><div class="ads" id="adsCre"></div>
+        <div class="note" style="margin-top:12px">Alcance por anuncio: el alcance es un dato diario y no se suma entre días ni entre plataformas. En cada anuncio se muestra el alcance de su mejor día en cada plataforma.</div></div>
     </div>
     <div class="grid g2" style="margin-top:18px">
-      <div class="card"><div class="head"><div><h3>Ubicaciones · alcance</h3><div class="sub">Impresiones por plataforma de publicación</div></div></div><div class="body"><div class="donutw" id="donUbA"></div></div></div>
-      <div class="card"><div class="head"><div><h3>Ubicaciones · interacción</h3><div class="sub">Impresiones por plataforma de publicación</div></div></div><div class="body"><div class="donutw" id="donUbI"></div></div></div>
+      <div class="card"><div class="head"><div><h3>Ubicaciones</h3><div class="sub" id="ubSub">Impresiones por plataforma de publicación</div></div></div><div class="body"><div class="donutw" id="donUb"></div></div></div>
+      <div class="card"><div class="head"><div><h3>Interacciones por anuncio</h3><div class="sub" id="ibSub">Top 8 de la selección</div></div></div><div class="body"><div class="hb" id="hbCre" style="--lw:170px;--vw:70px"></div></div></div>
     </div>
   </section>
 
@@ -535,7 +542,7 @@ footer b{color:#fff}
 <nav class="dock" id="dock"></nav>
 
 <script>
-window.TT_VER = '5 dic · v8';
+window.TT_VER = '5 dic · v9';
 window.addEventListener('error', function(e){
   var b = document.getElementById('ttErr'); if(!b){ b = document.createElement('div'); b.id='ttErr';
   b.style.cssText='position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99;background:#fff;color:#8E0408;border:2px solid #FFD200;border-radius:12px;padding:8px 14px;font:600 12px Montserrat,sans-serif;max-width:90vw;box-shadow:0 8px 20px rgba(0,0,0,.3)';
@@ -543,7 +550,7 @@ window.addEventListener('error', function(e){
   b.textContent = 'Aviso técnico (' + window.TT_VER + '): ' + (e.message||'error') + (e.filename? ' · ' + e.filename.split('/').pop() + ':' + e.lineno : '');
 });
 </script>
-<script src="datos.js?v=20261205b"></script>
+<script src="datos.js?v=20261205c"></script>
 <script>
 (function(){
 const D = window.TT_DATA;
@@ -765,7 +772,7 @@ const IMG = (src, label) => src ? `<img src="${src}" alt="" referrerpolicy="no-r
 (function(){
   $('#pl').innerHTML = `<img class="logo" src="img/logo.png" alt="Tip-Top"><span class="sep"></span>` + [LOGO.fb, LOGO.ig, LOGO.yt, LOGO.gdn].map(l=>`<span class="ic">${l}</span>`).join('');
   $('#eb').innerHTML = `Pollo Entero sabor Gravy · Facebook · Instagram · YouTube · Display · Nicaragua<br>${fd(D.inicio)} – ${fd(D.actualizado)} ${D.actualizado.slice(0,4)}`;
-  const navI = sum(D.meta.cre.filter(c=>/NAVIDAD/.test(c.anuncio)),'inter'), navTop = sum(D.meta.cre.filter(c=>/NAVIDAD/.test(c.anuncio) && !/VRS/.test(c.anuncio)),'inter');
+  const navI = sum(D.meta.cre.filter(c=>c.obj!=='Global' && /NAVIDAD/.test(c.anuncio)),'inter'), navTop = sum(D.meta.cre.filter(c=>c.obj!=='Global' && /NAVIDAD/.test(c.anuncio) && !/VRS/.test(c.anuncio)),'inter');
   $('#lead').innerHTML = `Con <b>${new Set(G.map(r=>r.f)).size}</b> días en Display, <b>${new Set(Y.map(r=>r.f)).size}</b> en YouTube y <b>${new Set(M.map(r=>r.f)).size}</b> en Meta, la campaña suma <b>${n(imp.meta+imp.yt+imp.gdn)}</b> impresiones con una inversión de <b>${usd(invT)}</b>. YouTube acumula <b>${n(views)}</b> vistas y el video <b>“Qué bien sabe la Navidad”</b> lidera Meta con <b>${n(navTop)}</b> interacciones (<b>${n(navI)}</b> junto con su versión 2).`;
   $('#tiltSt').innerHTML = `<b>${n(inter)}</b><span>interacciones en Meta</span>`;
   const spark = (vals, c) => { const W = 160, H = 42, mx = Math.max(...vals), st = W/(vals.length-1);
@@ -926,35 +933,48 @@ function drawDumb(){
 const UB = {facebook:['Facebook',C.fb], instagram:['Instagram',C.ig], threads:['Threads',C.th], whatsapp:['WhatsApp',C.wa], unknown:['Otras','#B9A08F']};
 const FMTC = {Video:C.rojo, Carrusel:'#B8860B', Imagen:C.nar, Publicación:'#7A5242'};
 const fmtOf = s => /(^|_)VID_/.test(s) ? 'Video' : /CARRUSEL/.test(s) ? 'Carrusel' : /^BOOST_/.test(s) ? 'Publicación' : 'Imagen';
-function adsOf(obj){
+function adsOf(obj, plat){
   const ag = {};
-  D.meta.cre.filter(c=>c.obj===obj).forEach(c=>{ const kk = c.anuncio.trim(); const a = ag[kk] = ag[kk] || {n:kk, imp:0, inter:0, alc:0, ub:{}, url:'', desde:c.desde, hasta:c.hasta};
-    a.imp += c.imp; a.inter += c.inter; a.ub[c.ubic] = (a.ub[c.ubic]||0)+c.imp; if (!a.url && c.url) a.url = c.url; if (c.desde<a.desde) a.desde = c.desde; if (c.hasta>a.hasta) a.hasta = c.hasta; });
-  return Object.values(ag).map(a=>({...a, er:a.imp?a.inter/a.imp:0}));
+  D.meta.cre.filter(c=>c.obj===obj && (plat==='all' || c.ubic===plat)).forEach(c=>{ const kk = c.anuncio.trim(); const a = ag[kk] = ag[kk] || {n:kk, imp:0, inter:0, ub:{}, rc:{}, url:'', desde:c.desde, hasta:c.hasta};
+    a.imp += c.imp; a.inter += c.inter; a.ub[c.ubic] = (a.ub[c.ubic]||0)+c.imp; a.rc[c.ubic] = Math.max(a.rc[c.ubic]||0, c.alc);
+    if (!a.url && c.url) a.url = c.url; if (c.desde<a.desde) a.desde = c.desde; if (c.hasta>a.hasta) a.hasta = c.hasta; });
+  return Object.values(ag).filter(a=>a.imp||a.inter).map(a=>({...a, er:a.imp?a.inter/a.imp:0, alc:Math.max(0,...Object.values(a.rc))}));
 }
-function adCard(a, i){
+function adCard(a, i, plat){
   const f = fmtOf(a.n), ub = Object.entries(a.ub).filter(([,v])=>v>0).sort((x,y)=>y[1]-x[1]), t = sum(ub, x=>x[1]) || 1;
   const fb = (a.ub.facebook||0)/t, ig = (a.ub.instagram||0)/t, ot = 1-fb-ig;
+  const rc = Object.entries(a.rc).filter(([,v])=>v>0).sort((x,y)=>y[1]-x[1]).map(([u,v])=>`<span>${(UB[u]||UB.unknown)[0]} <b>${n(v)}</b></span>`).join('');
   return `<div class="ad"><div class="ph">${IMG(a.url, PRETTY(a.n))}<span class="rk">#${i+1}</span>${f==='Video'?`<span class="pv"><svg viewBox="0 0 24 24"><path fill="#fff" d="M8 5v14l11-7z"/></svg></span>`:''}</div>
     <div class="in"><span class="fm" style="background:${FMTC[f]}">${f}</span><div class="nm">${PRETTY(a.n)}</div>
     <div class="kv"><span>Impr.</span><b>${n(a.imp)}</b></div><div class="kv"><span>Interac.</span><b>${n(a.inter)}</b></div><div class="kv"><span>Tasa</span><b>${pct(a.er,2)}</b></div>
-    <div class="sp" title="Reparto de impresiones"><span style="width:${fb*100}%;background:${C.fb}"></span><span style="width:${ig*100}%;background:${C.ig}"></span><span style="width:${Math.max(ot,0)*100}%;background:#B9A08F"></span></div>
-    <div class="spl"><span>FB ${pct(fb,0)}</span>${ot>0.005?`<span>Otras ${pct(ot,0)}</span>`:''}<span>IG ${pct(ig,0)}</span></div></div></div>`;
+    <div class="rc"><span style="background:none;padding-left:0">Alcance (mejor día):</span>${rc||'<span>—</span>'}</div>
+    ${plat==='all'?`<div class="sp" title="Reparto de impresiones"><span style="width:${fb*100}%;background:${C.fb}"></span><span style="width:${ig*100}%;background:${C.ig}"></span><span style="width:${Math.max(ot,0)*100}%;background:#B9A08F"></span></div>
+    <div class="spl"><span>FB ${pct(fb,0)}</span>${ot>0.005?`<span>Otras ${pct(ot,0)}</span>`:''}<span>IG ${pct(ig,0)}</span></div>`:''}</div></div>`;
 }
+const OBJN = {Global:'Campaña global', Alcance:'Objetivo alcance', 'Interacción':'Objetivo interacción'}, OBJC = {Global:C.rojo, Alcance:C.alc, 'Interacción':C.int};
+const PLN = {all:'todas las plataformas', facebook:'Facebook', instagram:'Instagram'};
 function drawCre(){
-  const met = getCreMet();
-  [['Alcance','#adsAlc','#subAlc','#donUbA'],['Interacción','#adsInt','#subInt','#donUbI']].forEach(([obj,el,sub,don])=>{
-    const L_ = adsOf(obj).sort((a,b)=>b[met]-a[met]);
-    const cols = L_.length<=6 ? L_.length : (L_.length%4===0 ? 4 : L_.length%5===0 ? 5 : L_.length%3===0 ? 3 : 4);
-    $(el).style.setProperty('--cols', innerWidth<860 ? 2 : cols);
-    $(el).innerHTML = L_.map(adCard).join('');
-    const ti = sum(L_,'imp'), tin = sum(L_,'inter');
-    $(sub).innerHTML = `${L_.length} anuncios · ${n(ti)} impresiones · ${n(tin)} interacciones · CPM ${usd(GR[obj+'|Facebook'] ? (sum(M.filter(r=>r.obj===obj),'costo')/sum(M.filter(r=>r.obj===obj),'imp')*1000) : 0)}`;
-    const ub = {}; D.meta.cre.filter(c=>c.obj===obj).forEach(c=>{ ub[c.ubic] = (ub[c.ubic]||0) + c.imp; });
-    donut($(don), Object.entries(ub).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).map(([u,v])=>({n:(UB[u]||UB.unknown)[0], c:(UB[u]||UB.unknown)[1], v, note:n(v)+' impr.'})), {center:k(ti), sub:'impresiones', lab:'Impresiones', size:160});
-  });
+  const met = getCreMet(), obj = getCreObj(), plat = getCrePlat();
+  const L_ = adsOf(obj, plat).sort((a,b)=>b[met]-a[met]);
+  const cols = L_.length<=6 ? Math.max(L_.length,1) : (L_.length%4===0 ? 4 : L_.length%5===0 ? 5 : L_.length%3===0 ? 3 : 4);
+  $('#adsCre').style.setProperty('--cols', innerWidth<860 ? 2 : cols);
+  $('#adsCre').innerHTML = L_.map((a,i)=>adCard(a,i,plat)).join('') || '<div class="note">Sin anuncios con resultados en esta selección.</div>';
+  $('#creDot').style.background = OBJC[obj]; $('#creTit').textContent = OBJN[obj]+' · '+PLN[plat];
+  const ti = sum(L_,'imp'), tin = sum(L_,'inter');
+  const mR = M.filter(r=>(obj==='Global'||r.obj===obj) && (plat==='all' || r.plat.toLowerCase()===plat));
+  const cpm = sum(mR,'imp') ? sum(mR,'costo')/sum(mR,'imp')*1000 : 0;
+  const rs = D.meta.res[obj==='Global'?'total':obj];
+  $('#creSub').textContent = `${L_.length} anuncios con resultados${plat==='all'?' (incluye Threads, WhatsApp y otras ubicaciones de Meta)':''}`;
+  $('#creKp').innerHTML = `<span>Impresiones<b>${n(ti)}</b></span><span>Interacciones<b>${n(tin)}</b></span><span>Tasa de interacción<b>${ti?pct(tin/ti,2):'—'}</b></span>`
+    + (plat==='all' && rs ? `<span>Alcance de la campaña (sin duplicar)<b>${n(rs.alcance)}</b></span>` : '') + `<span>CPM<b>${usd(cpm)}</b></span>`;
+  const ub = {}; D.meta.cre.filter(c=>c.obj===obj && (plat==='all'||c.ubic===plat)).forEach(c=>{ ub[c.ubic] = (ub[c.ubic]||0) + c.imp; });
+  $('#ubSub').textContent = 'Impresiones por plataforma · '+OBJN[obj].toLowerCase();
+  donut($('#donUb'), Object.entries(ub).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).map(([u,v])=>({n:(UB[u]||UB.unknown)[0], c:(UB[u]||UB.unknown)[1], v, note:n(v)+' impr.'})), {center:k(ti), sub:'impresiones', lab:'Impresiones', size:160});
+  const top = L_.slice().sort((a,b)=>b.inter-a.inter).slice(0,8), tt = sum(L_,'inter')||1;
+  $('#ibSub').textContent = 'Top 8 · '+OBJN[obj].toLowerCase()+' · '+PLN[plat];
+  hbars($('#hbCre'), top.map((a,j)=>({n:PRETTY(a.n), v:a.inter, sub:pct(a.inter/tt,0), c:j===0?OBJC[obj]:C.nar})), {fmt:n});
 }
-const getCreMet = seg('#segCreMet', drawCre);
+const getCreMet = seg('#segCreMet', drawCre), getCreObj = seg('#segCreObj', drawCre), getCrePlat = seg('#segCrePlat', drawCre);
 
 /* ---------- 05 YouTube ---------- */
 const isNov = r => /_NOV_/.test(r.camp);
@@ -1033,7 +1053,7 @@ const getAudM = seg('#segAudM', drawAud);
 
 /* ---------- 08 Aprendizajes ---------- */
 (function(){
-  const vNav = D.meta.cre.filter(c=>/NAVIDAD/.test(c.anuncio)), navInt = sum(vNav,'inter'), mInt = sum(D.meta.cre.filter(c=>c.obj==='Interacción'),'inter');
+  const vNav = D.meta.cre.filter(c=>c.obj!=='Global' && /NAVIDAD/.test(c.anuncio)), navInt = sum(vNav,'inter'), mInt = sum(D.meta.cre.filter(c=>c.obj==='Interacción'),'inter');
   const yv = vids[0], ytCPVd = sD.costo/sD.views, ytCPVn5 = sN5.costo/sN5.views;
   const vert = gCre.filter(c=>isVert(c.nombre)), vCtr = sum(vert,'clics')/sum(vert,'imp');
   const ed = D.meta.dem.total.edad.filter(r=>r[0]!=='Sin dato'), edT = sum(ed, r=>r[1]), y1834 = sum(ed.filter(r=>r[0]==='18-24'||r[0]==='25-34'), r=>r[1])/edT;

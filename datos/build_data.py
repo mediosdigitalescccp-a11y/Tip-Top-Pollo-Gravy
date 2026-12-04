@@ -54,18 +54,19 @@ res = lambda s: dict(alcance=I(g(m[1], s + 13)), frec=N(g(m[1], s + 11)), cpm=N(
 meta_res = dict(total=res(1), Alcance=res(39), Interacción=res(77))
 
 def creativos(s, obj):
+    """Por anuncio y plataforma. alc = alcance del día más alto (el alcance diario no se suma)."""
     t = collections.OrderedDict()
     for r in col(m, s):
         k = (g(r, s + 2), g(r, s + 3))
         x = t.setdefault(k, dict(anuncio=k[0].strip(), ubic=k[1], alc=0, imp=0, inter=0, dias=set(), url=''))
-        x['alc'] += I(g(r, s + 4)); x['imp'] += I(g(r, s + 5)); x['inter'] += I(g(r, s + 6)); x['dias'].add(g(r, s))
+        x['alc'] = max(x['alc'], I(g(r, s + 4))); x['imp'] += I(g(r, s + 5)); x['inter'] += I(g(r, s + 6)); x['dias'].add(g(r, s))
         if not x['url'] and g(r, s + 1): x['url'] = g(r, s + 1)
     out = []
     for x in t.values():
         if not x['imp'] and not x['inter']: continue
         d = sorted(x.pop('dias')); x.update(obj=obj, desde=d[0], hasta=d[-1]); out.append(x)
     return out
-meta_cre = creativos(55, 'Alcance') + creativos(93, 'Interacción')
+meta_cre = creativos(17, 'Global') + creativos(55, 'Alcance') + creativos(93, 'Interacción')
 meta_dem = dict(total=dem(m, 26, 30, 34, 2), Alcance=dem(m, 64, 68, 72, 2), Interacción=dem(m, 102, 106, 110, 2))
 
 # ---------------- YouTube ----------------
