@@ -294,6 +294,13 @@ table{width:100%;border-collapse:collapse;font-size:12.5px}
 
 /* Aprendizajes */
 .lc{position:relative;padding-top:26px}
+.fnd{position:relative;display:flex;flex-direction:column;padding:22px 22px 18px}
+.fnd:before{content:"";position:absolute;left:22px;right:22px;top:0;height:4px;background:var(--c);border-radius:0 0 4px 4px}
+.fnd small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--c);text-align:center}
+.fnd p{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--cafe);text-align:justify;hyphens:auto}
+.fnd .op{margin-top:auto;padding-top:12px;border-top:1px dashed var(--linea);font-size:12.5px;color:var(--cafe2)}
+.fnd .op b{color:var(--c)}
+.fnd p+.op{margin-top:14px}
 .lc .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;margin-bottom:14px}
 .lc .ico svg{width:22px;height:22px}
 .lc .ltg{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
@@ -526,7 +533,7 @@ footer b{color:#fff}
 
   <!-- 8 · APRENDIZAJES -->
   <section id="aprendizajes">
-    <div class="sh"><div class="t"><div class="n">08</div><div><h2>Aprendizajes y recomendaciones</h2><p>Hallazgos y oportunidades para optimizar la pauta en lo que resta de la campaña</p></div></div></div>
+    <div class="sh"><div class="t"><div class="n">08</div><div><h2>Hallazgos estratégicos</h2><p>Aprendizajes y oportunidades para optimizar la pauta en lo que resta de la campaña</p></div></div></div>
     <div class="grid" id="learn"></div>
   </section>
 
@@ -547,7 +554,7 @@ footer b{color:#fff}
 <nav class="dock" id="dock"></nav>
 
 <script>
-window.TT_VER = '5 dic · v13';
+window.TT_VER = '5 dic · v14';
 window.addEventListener('error', function(e){
   var b = document.getElementById('ttErr'); if(!b){ b = document.createElement('div'); b.id='ttErr';
   b.style.cssText='position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99;background:#fff;color:#8E0408;border:2px solid #FFD200;border-radius:12px;padding:8px 14px;font:600 12px Montserrat,sans-serif;max-width:90vw;box-shadow:0 8px 20px rgba(0,0,0,.3)';
@@ -795,7 +802,7 @@ const IMG = (src, label) => src ? `<img src="${src}" alt="" referrerpolicy="no-r
 })();
 
 /* ---------- Dock ---------- */
-const SECS = [['portada','Inicio'],['resumen','Resumen'],['inversion','Inversión'],['meta','Meta'],['creativos','Piezas'],['youtube','YouTube'],['display','Display'],['audiencia','Audiencia'],['aprendizajes','Aprendizajes'],['detalle','Detalle']];
+const SECS = [['portada','Inicio'],['resumen','Resumen'],['inversion','Inversión'],['meta','Meta'],['creativos','Piezas'],['youtube','YouTube'],['display','Display'],['audiencia','Audiencia'],['aprendizajes','Hallazgos'],['detalle','Detalle']];
 const dock = $('#dock');
 dock.innerHTML = SECS.map(([id,l])=>`<a href="#${id}" data-s="${id}">${svgI(id)}<span>${l}</span></a>`).join('');
 const setOn = id => dock.querySelectorAll('a').forEach(a=>{ const on = a.dataset.s===id; if (on && !a.classList.contains('on')) a.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); a.classList.toggle('on', on); });
@@ -1070,28 +1077,34 @@ const getAudM = seg('#segAudM', drawAud);
   const ytImp = sum(vids,'imp'), yAlt = vids.slice().sort((a,b)=>b.imp-a.imp)[0], nuevos = vids.filter(v=>v.desde>=D.actualizado.slice(0,8)+'01' && v!==yv && v!==yAlt);
   const gClics = sum(G,'clics'), gCosto = sum(G,'costo'), adp = gCre.find(c=>c.nombre==='Anuncios adaptables')||{imp:0};
   const gI = D.meta.dem['Interacción'].genero, gIT = sum(gI, r=>r[1]), mujI = (gI.find(r=>r[0]==='Mujeres')||[0,0])[1]/gIT;
+  const gs = gCre.filter(c=>c.imp>=3000 && c.nombre!=='Anuncios adaptables').sort((a,b)=>b.clics/b.imp-a.clics/a.imp);
+  const ctrOf = a => sum(a,'clics')/sum(a,'imp'), g5 = gs.slice(0,5), b5 = gs.slice(-5);
+  const DOW = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'], gw = {};
+  G.filter(r=>r.f<D.actualizado).forEach(r=>{ const w = new Date(r.f+'T12:00:00').getDay(); const o = gw[w] = gw[w] || {c:0,i:0}; o.c += r.clics; o.i += r.imp; });
+  const gwBest = Object.entries(gw).sort((a,b)=>b[1].c/b[1].i-a[1].c/a[1].i)[0];
+  const ga = D.gdn.dem.edad.filter(r=>r[0]!=='Sin dato'), gaBest = ga.slice().sort((a,b)=>b[2]/b[1]-a[2]/a[1]).slice(0,2).map(r=>r[0]).sort();
   const L_ = [
-    ['target', C.rojo, 'Estrategia', 'Dos objetivos que se complementan',
-      `El objetivo alcance construyó la base de cobertura: <b>${n(rA.alcance)}</b> usuarios con frecuencia de <b>${rA.frec.toFixed(2)}</b> y CPM de <b>${usd(rA.cpm)}</b>. El objetivo interacción, con solo el <b>${pct(cI/(cA+cI),0)}</b> de la inversión de Meta, genera el <b>${pct(iI/(iA+iI),0)}</b> de las interacciones a <b>${usd(cI/iI,4)}</b> por interacción.`,
-      'Mantener alcance como base de cobertura navideña y escalar de forma gradual la inversión de interacción con las piezas que ya demostraron mejor respuesta.'],
-    ['play', C.int, 'Formatos', 'El video es el formato que genera conversación',
-      `En el objetivo alcance, el video recibe el <b>${pct(vImp,0)}</b> de las impresiones pero aporta el <b>${pct(vInt,0)}</b> de las interacciones, con una tasa de <b>${pct(vEr,2)}</b>. La imagen cumple su rol de cobertura: <b>${pct(imImp,0)}</b> de las impresiones para posicionar el empaque a muy bajo costo.`,
-      'Sumar más video a la campaña de alcance para combinar cobertura y conversación, y mantener la imagen como apoyo de recordación del producto.'],
-    ['users', C.ig, 'Plataformas', 'Cada plataforma cumple un rol distinto',
-      `Facebook entrega la cobertura más eficiente (CPM <b>${usd(gAF.cpm)}</b>) y lidera la interacción con una tasa de <b>${pct(gIF.er,0)}</b> a <b>${usd(gIF.cpe,4)}</b> por interacción. Instagram concentra el consumo de video: en alcance suma <b>${n(rpIG)}</b> reproducciones, <b>${(rpIG/rpFB).toFixed(1)}</b> veces más que Facebook, y su tasa de interacción duplica la de Facebook (<b>${pct(gAI.er,2)}</b> frente a <b>${pct(gAF.er,2)}</b>).`,
-      'Usar Facebook para cobertura e interacción de bajo costo, y llevar a Instagram los videos en formato vertical (reels e historias) para aprovechar su consumo de video.'],
-    ['youtube', C.yt, 'YouTube', 'Dos videos con roles complementarios',
-      `<b>“${yv.titulo}”</b> concentra el <b>${pct(yv.views/vTot,0)}</b> de las vistas con una tasa de vista de <b>${pct(yv.views/yv.imp)}</b> y un CPV de <b>${usd(yv.costo/yv.views,4)}</b>. <b>“${yAlt.titulo}”</b> aporta el <b>${pct(yAlt.imp/ytImp,0)}</b> de las impresiones como formato de alto alcance, lo que lleva la campaña a <b>${n(D.yt.res.alcance)}</b> usuarios únicos.`,
-      `Mantener “${yv.titulo}” como pieza de vistas y “${yAlt.titulo}” para frecuencia${nuevos.length?`; evaluar ${nuevos.map(v=>'“'+v.titulo+'”').join(' y ')} al completar su primera semana al aire`:''}.`],
-    ['display', C.gdn, 'Display', 'Display suma usuarios únicos y tráfico',
-      `La red de Display llegó a <b>${n(D.gdn.res.alcance)}</b> usuarios únicos con CPM de <b>${usd(D.gdn.res.cpm)}</b> y generó <b>${n(gClics)}</b> clics a <b>${usd(gCosto/gClics,3)}</b> por clic. Los adaptables aportan el <b>${pct(adp.imp/imp.gdn,0)}</b> de las impresiones y los formatos verticales logran un CTR de <b>${pct(vCtr,2)}</b>, por encima del promedio de <b>${pct(ctrAvg,2)}</b>.`,
-      'Sumar más tamaños verticales en las próximas rotaciones y ampliar audiencias para seguir sumando usuarios únicos con una frecuencia cercana a 5.'],
-    ['audiencia', C.alc, 'Audiencia', 'Mujeres y jóvenes, con fuerza en los departamentos',
-      `Los usuarios de 18 a 34 años son el <b>${pct(y1834,0)}</b> del alcance de Meta. En el objetivo interacción las mujeres llegan al <b>${pct(mujI,0)}</b>, lo que confirma su afinidad con la cena navideña. Managua aporta el <b>${pct(mga,0)}</b> del alcance y el <b>${pct(1-mga,0)}</b> restante está en los departamentos, encabezados por ${rg.slice().sort((a,b)=>b[1]-a[1]).filter(r=>r[0]!=='Managua').slice(0,3).map(r=>r[0]).join(', ').replace(/, ([^,]*)$/,' y $1')}.`,
-      'Orientar los mensajes de interacción a mujeres responsables de la cena familiar y crear piezas con puntos de venta de los departamentos de mayor alcance.']
+    [C.rojo, 'Alcance e interacción',
+      `La campaña de alcance construyó la base de cobertura: <b>${n(rA.alcance)}</b> usuarios con frecuencia de <b>${rA.frec.toFixed(2)}</b> y CPM de <b>${usd(rA.cpm)}</b>. La de interacción, con solo el <b>${pct(cI/(cA+cI),0)}</b> de la inversión de Meta, genera el <b>${pct(iI/(iA+iI),0)}</b> de las interacciones a <b>${usd(cI/iI,4)}</b> por interacción.`,
+      'Mantener alcance como base de frecuencia y subir de forma gradual el peso de interacción, que hoy entrega el menor costo por resultado de la campaña.'],
+    [C.ig, 'Plataforma',
+      `Facebook compra la cobertura más eficiente (CPM <b>${usd(gAF.cpm)}</b>) y lidera la interacción con una tasa de <b>${pct(gIF.er,0)}</b>. Instagram concentra el consumo de video: en alcance suma <b>${n(rpIG)}</b> reproducciones, <b>${(rpIG/rpFB).toFixed(1)}</b> veces las de Facebook, y su tasa de interacción duplica la de Facebook (<b>${pct(gAI.er,2)}</b> frente a <b>${pct(gAF.er,2)}</b>).`,
+      'Dar más peso a Instagram en los anuncios de video del objetivo alcance y mantener a Facebook como base de cobertura y de interacción de bajo costo.'],
+    [C.int, 'Formato',
+      `En la campaña de alcance, los anuncios de video reciben el <b>${pct(vImp,0)}</b> de las impresiones y generan el <b>${pct(vInt,0)}</b> de las interacciones, con una tasa de <b>${pct(vEr,2)}</b> frente a <b>${pct(imEr,2)}</b> de la imagen. La imagen aporta la cobertura: <b>${pct(imImp,0)}</b> de las impresiones a muy bajo costo.`,
+      'Subir el peso de inversión de los anuncios de video dentro de alcance y dejar la imagen para cobertura y recordación del empaque.'],
+    [C.yt, 'YouTube',
+      `<b>“${yv.titulo}”</b> concentra el <b>${pct(yv.views/vTot,0)}</b> de las views con un VTR de <b>${pct(yv.views/yv.imp)}</b> y un CPV de <b>${usd(yv.costo/yv.views,4)}</b>. <b>“${yAlt.titulo}”</b> trabaja como formato de alcance: aporta el <b>${pct(yAlt.imp/ytImp,0)}</b> de las impresiones y lleva la campaña a <b>${n(D.yt.res.alcance)}</b> usuarios únicos. En diciembre el CPV bajó un <b>${pct(1-ytCPVd/ytCPVn5,0)}</b> frente al cierre de noviembre.`,
+      `Rotar el presupuesto de views hacia “${yv.titulo}”, mantener “${yAlt.titulo}” para frecuencia${nuevos.length?' y evaluar los videos nuevos al cumplir su primera semana para definir su peso':''}.`],
+    [C.gdn, 'Display',
+      `Los cinco banners con mejor respuesta (${g5.map(c=>c.nombre).join(', ')}) logran un CTR de <b>${pct(ctrOf(g5),2)}</b>, <b>${(ctrOf(g5)/ctrOf(b5)).toFixed(1)}</b> veces el de los cinco más bajos (${pct(ctrOf(b5),2)}). El <b>${DOW[gwBest[0]]}</b> es el día con mejor CTR (<b>${pct(gwBest[1].c/gwBest[1].i,2)}</b>).`,
+      `Rotar el presupuesto hacia los tamaños ganadores y reforzar la inversión los ${/s$/.test(DOW[gwBest[0]])?DOW[gwBest[0]]:DOW[gwBest[0]]+'s'}, antes de las compras del fin de semana.`],
+    [C.alc, 'Audiencia',
+      `El núcleo de Meta es de <b>18 a 34</b> años (<b>${pct(y1834,0)}</b> del alcance) y en la campaña de interacción las mujeres llegan al <b>${pct(mujI,0)}</b>. En Display, los públicos de <b>${gaBest.join(' y ')}</b> años tienen el mejor CTR. El <b>${pct(1-mga,0)}</b> del alcance está fuera de Managua, encabezado por ${rg.slice().sort((a,b)=>b[1]-a[1]).filter(r=>r[0]!=='Managua').slice(0,3).map(r=>r[0]).join(', ').replace(/, ([^,]*)$/,' y $1')}.`,
+      `Abrir conjuntos de interacción para mujeres, ajustar pujas de Display hacia ${gaBest.join(' y ')} años y asignar presupuesto propio a los departamentos de mayor alcance.`]
   ];
   ICON.users = ICON.audiencia;
-  $('#learn').innerHTML = L_.map(([ic,c,tg,t,p,r],i)=>`<div class="card lc"><div class="num">0${i+1}</div><div class="ico" style="background:${c}">${svgI(ic,'#fff')}</div><span class="ltg" style="color:${c}">${tg}</span><h4>${t}</h4><p>${p}</p><div class="rec"><div><b>Oportunidad:</b> ${r}</div></div></div>`).join('');
+  $('#learn').innerHTML = L_.map(([c,tg,p,r])=>`<div class="card fnd" style="--c:${c}"><small>${tg}</small><p>${p}</p><p class="op"><b>Oportunidad:</b> ${r}</p></div>`).join('');
 })();
 
 /* ---------- 09 Detalle ---------- */
