@@ -77,6 +77,7 @@ vt = collections.OrderedDict()
 for r in col(y, 14):
     v = vt.setdefault(g(r, 16), dict(id=g(r, 16), views=0, imp=0, costo=0.0, dias=set()))
     v['views'] += I(g(r, 17)); v['imp'] += I(g(r, 19)); v['costo'] += I(g(r, 17)) * N(g(r, 18)); v['dias'].add(g(r, 14))
+yt_vd = sorted([[g(r,14), g(r,16), I(g(r,17)), I(g(r,19)), round(I(g(r,17))*N(g(r,18)),2)] for r in col(y,14)])
 yt_vid = []
 for v in vt.values():
     d = sorted(v.pop('dias')); v.update(costo=round(v['costo'], 2), desde=d[0], hasta=d[-1]); yt_vid.append(v)
@@ -104,7 +105,7 @@ gdn_dem = dem(d, 21, 25, 29, 2)
 fechas = [r['f'] for r in meta_d + yt_d + gdn_d]
 out = dict(actualizado=max(fechas), inicio=min(fechas),
            meta=dict(diario=meta_d, res=meta_res, cre=meta_cre, dem=meta_dem),
-           yt=dict(diario=yt_d, res=yt_res, videos=yt_vid, dem=yt_dem),
+           yt=dict(diario=yt_d, res=yt_res, videos=yt_vid, vd=yt_vd, dem=yt_dem),
            gdn=dict(diario=gdn_d, res=gdn_res, cre=gdn_cre, dem=gdn_dem))
 open(OUT, 'w', encoding='utf-8').write('window.TT_DATA = ' + json.dumps(out, ensure_ascii=False) + ';\n')
 
