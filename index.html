@@ -525,7 +525,7 @@ footer div{text-align:center;text-align-last:center}
 
   <!-- 7 · AUDIENCIA -->
   <section id="audiencia">
-    <div class="sh"><div class="t"><div class="n">07</div><div><h2>Audiencia</h2><p id="audSub">Perfil de los usuarios alcanzados</p></div></div>
+    <div class="sh"><div class="t"><div class="n">07</div><div><h2>Audiencia</h2><p id="audSub">Perfil del alcance</p></div></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><div class="seg dark" id="segAudM"><button class="on" data-v="total">Global</button><button data-v="Alcance">Alcance</button><button data-v="Interacción">Interacción</button></div><div class="seg dark" id="segAud"><button class="on" data-v="meta">Meta</button><button data-v="yt">YouTube</button><button data-v="gdn">Display</button></div></div></div>
     <div class="grid">
       <div class="card"><div class="head"><div><h3>Género</h3><div class="sub" id="audMet1"></div></div></div><div class="body"><div class="donutw" id="audGen"></div></div></div>
@@ -1090,7 +1090,7 @@ const getAudM = seg('#segAudM', drawAud);
   const ga = D.gdn.dem.edad.filter(r=>r[0]!=='Sin dato'), gaBest = ga.slice().sort((a,b)=>b[2]/b[1]-a[2]/a[1]).slice(0,2).map(r=>r[0]).sort().map(x=>x.replace('-',' a '));
   const L_ = [
     [C.rojo, 'Alcance e interacción',
-      `La campaña de alcance construyó la base de cobertura: <b>${n(rA.alcance)}</b> usuarios con frecuencia de <b>${rA.frec.toFixed(2)}</b> y CPM de <b>${usd(rA.cpm)}</b>. La de interacción, con solo el <b>${pct(cI/(cA+cI),0)}</b> de la inversión de Meta, genera el <b>${pct(iI/(iA+iI),0)}</b> de las interacciones a <b>${usd(cI/iI,4)}</b> por interacción.`,
+      `La campaña de alcance construyó la base de cobertura: un alcance de <b>${n(rA.alcance)}</b> con frecuencia de <b>${rA.frec.toFixed(2)}</b> y CPM de <b>${usd(rA.cpm)}</b>. La de interacción, con solo el <b>${pct(cI/(cA+cI),0)}</b> de la inversión de Meta, genera el <b>${pct(iI/(iA+iI),0)}</b> de las interacciones a <b>${usd(cI/iI,4)}</b> por interacción.`,
       'Mantener alcance como base de frecuencia y subir de forma gradual el peso de interacción, que hoy entrega el menor costo por resultado de la campaña.'],
     [C.ig, 'Plataforma',
       `Facebook compra la cobertura más eficiente (CPM <b>${usd(gAF.cpm)}</b>) y lidera la interacción con una tasa de <b>${pct(gIF.er,0)}</b>. Instagram concentra el consumo de video: en alcance suma <b>${n(rpIG)}</b> reproducciones, <b>${(rpIG/rpFB).toFixed(1)}</b> veces las de Facebook, y su tasa de interacción duplica la de Facebook (<b>${pct(gAI.er,2)}</b> frente a <b>${pct(gAF.er,2)}</b>).`,
