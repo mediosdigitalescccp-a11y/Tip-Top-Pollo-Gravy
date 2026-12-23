@@ -108,6 +108,18 @@ img{display:block;max-width:100%}
 .ad .ph{position:relative;aspect-ratio:var(--ar,1);background:var(--crema2);overflow:hidden}
 .ad .ph img{width:100%;height:100%;object-fit:cover}
 .ad .ph .rk{position:absolute;left:10px;top:10px;background:rgba(34,17,12,.85);color:#fff;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px}
+.car{position:absolute;inset:0;background:#2a120c}
+.car img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.car.st img{object-fit:contain}
+.car img.on{opacity:1}
+.car .cb{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#5A1A10;font:900 16px Montserrat;cursor:pointer;display:grid;place-items:center;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.car .cb.pv0{left:8px}.car .cb.nx0{right:8px}
+.car .dt{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:5px;z-index:2}
+.car .dt i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}
+.car .dt i.on{background:#FFD200;width:16px;border-radius:9px}
+.car .fmt{position:absolute;right:10px;top:10px;display:flex;background:rgba(34,17,12,.85);border-radius:999px;padding:2px;z-index:2}
+.car .fmt button{border:0;background:none;color:#fff;font:800 10.5px Montserrat;padding:3px 8px;border-radius:999px;cursor:pointer}
+.car .fmt button.on{background:#FFD200;color:#3a1a10}
 .ad .ph .pv{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(34,17,12,.8);display:grid;place-items:center}
 .ad .ph .pv svg{width:14px;height:14px}
 .noimg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:14px;background:repeating-linear-gradient(45deg,#F6EBC8,#F6EBC8 10px,#F2E3BC 10px,#F2E3BC 20px);color:var(--cafe2);font-size:11px;font-weight:700}
@@ -589,7 +601,7 @@ window.addEventListener('error', function(e){
   b.textContent = 'Aviso técnico (' + window.TT_VER + '): ' + (e.message||'error') + (e.filename? ' · ' + e.filename.split('/').pop() + ':' + e.lineno : '');
 });
 </script>
-<script src="datos.js?v=2026122312c"></script>
+<script src="datos.js?v=2026122313c"></script>
 <script>
 (function(){
 const D = window.TT_DATA;
@@ -991,10 +1003,20 @@ function adsOf(obj, plat){
     if (!a.url) a.url = c.img || c.url; if (c.desde<a.desde) a.desde = c.desde; if (c.hasta>a.hasta) a.hasta = c.hasta; });
   return Object.values(ag).filter(a=>a.imp||a.inter).map(a=>({...a, er:a.imp?a.inter/a.imp:0, alc:Math.max(0,...Object.values(a.rc))}));
 }
+// Láminas completas de cada carrusel (carpeta CARRUSELES GRAVY): feed 1:1 e historias 9:16
+const CAR = {CARRUSEL_LA_NAVIDAD_SABE_MEJOR:['01',3], CARRUSEL_SORPRENDE_A_TU_FAMILIA:['02',2], CARRUSEL_RAZONES_PARA_ELEGIR:['03',3], CARRUSEL_NUEVO_POLLO_SABOR:['04',2]};
+const carHTML = n => { const [f,q] = CAR[n], im = t => Array.from({length:q},(_,j)=>`<img src="img/car/${f}${t}${j+1}.webp" data-t="${t}" alt="Lámina ${j+1} del carrusel"${t==='c'&&!j?' class="on"':''} loading="lazy">`).join('');
+  return `<div class="car" data-i="0" data-q="${q}" data-t="c">${im('c')}${im('s')}<div class="fmt"><button class="on" data-f="c">Feed</button><button data-f="s">Historias</button></div>
+    <button class="cb pv0" data-d="-1" aria-label="Anterior">‹</button><button class="cb nx0" data-d="1" aria-label="Siguiente">›</button><div class="dt">${'<i></i>'.repeat(q)}</div></div>`; };
+const carShow = c => { const i = +c.dataset.i, t = c.dataset.t; c.classList.toggle('st', t==='s');
+  c.querySelectorAll('img').forEach(x=>x.classList.toggle('on', x.dataset.t===t && [...c.querySelectorAll(`img[data-t="${t}"]`)].indexOf(x)===i));
+  c.querySelectorAll('.dt i').forEach((d,j)=>d.classList.toggle('on', j===i)); c.querySelectorAll('.fmt button').forEach(b=>b.classList.toggle('on', b.dataset.f===t)); };
+document.addEventListener('click', e=>{ const b = e.target.closest('.car button'); if (!b) return; e.preventDefault(); e.stopPropagation(); const c = b.closest('.car'), q = +c.dataset.q;
+  if (b.dataset.f){ c.dataset.t = b.dataset.f; c.dataset.i = 0; } else c.dataset.i = (+c.dataset.i + +b.dataset.d + q) % q; carShow(c); });
 function adCard(a, i, plat){
   const f = fmtOf(a.n), ub = Object.entries(a.ub).filter(([,v])=>v>0).sort((x,y)=>y[1]-x[1]), t = sum(ub, x=>x[1]) || 1;
   const fb = (a.ub.facebook||0)/t, ig = (a.ub.instagram||0)/t, ot = 1-fb-ig;
-  return `<div class="ad"><div class="ph">${IMG(a.url, PRETTY(a.n))}<span class="rk">#${i+1}</span>${f==='Video'?`<span class="pv"><svg viewBox="0 0 24 24"><path fill="#fff" d="M8 5v14l11-7z"/></svg></span>`:''}</div>
+  return `<div class="ad"><div class="ph">${CAR[a.n] ? carHTML(a.n) : IMG(a.url, PRETTY(a.n))}<span class="rk">#${i+1}</span>${f==='Video'?`<span class="pv"><svg viewBox="0 0 24 24"><path fill="#fff" d="M8 5v14l11-7z"/></svg></span>`:''}</div>
     <div class="in"><span class="fm" style="background:${FMTC[f]}">${f}</span><div class="nm">${PRETTY(a.n)}</div>
     <div class="kv"><span>Impr.</span><b>${n(a.imp)}</b></div><div class="kv"><span>Interac.</span><b>${n(a.inter)}</b></div><div class="kv"><span>Tasa</span><b>${pct(a.er,2)}</b></div>
     ${plat==='all'?`<div class="sp" title="Reparto de impresiones"><span style="width:${fb*100}%;background:${C.fb}"></span><span style="width:${ig*100}%;background:${C.ig}"></span><span style="width:${Math.max(ot,0)*100}%;background:#B9A08F"></span></div>
@@ -1009,6 +1031,7 @@ function drawCre(){
   const cols = opts.reduce((b,c)=>{ const r = N%c; const sc = r ? c-r : 0; return sc < b.sc ? {c, sc} : b; }, {c:opts[0], sc:99}).c;
   const rem = N % cols, cut = rem ? N - rem : N;
   $('#adsCre').innerHTML = L_.map((a,i)=>adCard(a,i,plat)).join('') || '<div class="note">Sin anuncios con resultados en esta selección.</div>';
+  $('#adsCre').querySelectorAll('.car').forEach(carShow);
   [...$('#adsCre').children].forEach((el,i)=>{ if (!el.classList.contains('ad')) return; const last = i >= cut; el.style.setProperty('--n', last?rem:cols); el.classList.toggle('wide', last);
     el.querySelector('.ph').style.setProperty('--ar', last ? (cols/rem).toFixed(3) : 1); });
   $('#creDot').style.background = OBJC[obj]; $('#creTit').textContent = OBJN[obj]+' · '+PLN[plat];
