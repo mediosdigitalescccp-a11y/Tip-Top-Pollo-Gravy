@@ -589,7 +589,7 @@ window.addEventListener('error', function(e){
   b.textContent = 'Aviso técnico (' + window.TT_VER + '): ' + (e.message||'error') + (e.filename? ' · ' + e.filename.split('/').pop() + ':' + e.lineno : '');
 });
 </script>
-<script src="datos.js?v=2026122309c"></script>
+<script src="datos.js?v=2026122310c"></script>
 <script>
 (function(){
 const D = window.TT_DATA;
@@ -1049,6 +1049,13 @@ $('#ytVids').innerHTML = vids.map((v,i)=>{ const vtr = v.views/v.imp, bumper = v
   <div class="in"><b class="vt">${v.titulo||v.id}</b><div class="m"><b>${n(v.views)}</b><span>Vistas</span></div><div class="m"><b>${k(v.imp)}</b><span>Impresiones</span></div>
   <div class="m"><b>${pct(vtr)}</b><span>Tasa de vista</span></div><div class="m"><b>${v.views?usd(v.costo/v.views,4):'—'}</b><span>CPV</span></div>
   <div class="ft">${bumper?'Formato de alto alcance: suma impresiones y frecuencia más que vistas.':`Aporta el <b>${v.views/vTot<0.01?'1% o menos':pct(v.views/vTot,0)}</b> de las vistas de la campaña.`} Activo del ${fd(v.desde)} al ${fd(v.hasta)}.</div></div></div>`; }).join('');
+
+// Última fila de videos sin huecos: las tarjetas restantes se reparten el ancho
+function fillYt(){ const g = $('#ytVids'), cs = [...g.children], c = getComputedStyle(g).gridTemplateColumns.split(' ').length, r = cs.length % c;
+  g.style.gridTemplateColumns = r ? `repeat(${c*r},minmax(0,1fr))` : '';
+  cs.forEach((el,i)=>{ el.style.gridColumn = r ? `span ${i >= cs.length - r ? c : r}` : ''; }); }
+const fillYtReset = () => { $('#ytVids').style.gridTemplateColumns = ''; fillYt(); };
+fillYtReset(); addEventListener('resize', fillYtReset);
 
 /* ---------- 06 Display ---------- */
 const gCre = D.gdn.cre.filter(c=>c.imp>0), ctrAvg = clics/imp.gdn;
