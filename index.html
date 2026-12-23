@@ -601,7 +601,7 @@ window.addEventListener('error', function(e){
   b.textContent = 'Aviso técnico (' + window.TT_VER + '): ' + (e.message||'error') + (e.filename? ' · ' + e.filename.split('/').pop() + ':' + e.lineno : '');
 });
 </script>
-<script src="datos.js?v=2026122313c"></script>
+<script src="datos.js?v=2026122314c"></script>
 <script>
 (function(){
 const D = window.TT_DATA;
@@ -1004,8 +1004,9 @@ function adsOf(obj, plat){
   return Object.values(ag).filter(a=>a.imp||a.inter).map(a=>({...a, er:a.imp?a.inter/a.imp:0, alc:Math.max(0,...Object.values(a.rc))}));
 }
 // Láminas completas de cada carrusel (carpeta CARRUSELES GRAVY): feed 1:1 e historias 9:16
-const CAR = {CARRUSEL_LA_NAVIDAD_SABE_MEJOR:['01',3], CARRUSEL_SORPRENDE_A_TU_FAMILIA:['02',2], CARRUSEL_RAZONES_PARA_ELEGIR:['03',3], CARRUSEL_NUEVO_POLLO_SABOR:['04',2]};
-const carHTML = n => { const [f,q] = CAR[n], im = t => Array.from({length:q},(_,j)=>`<img src="img/car/${f}${t}${j+1}.webp" data-t="${t}" alt="Lámina ${j+1} del carrusel"${t==='c'&&!j?' class="on"':''} loading="lazy">`).join('');
+// Orden de láminas validado con la vista previa del Administrador de anuncios
+const CAR = {CARRUSEL_LA_NAVIDAD_SABE_MEJOR:['01',[1,3,2]], CARRUSEL_SORPRENDE_A_TU_FAMILIA:['02',[1,2]], CARRUSEL_RAZONES_PARA_ELEGIR:['03',[1,2,3]], CARRUSEL_NUEVO_POLLO_SABOR:['04',[1,2]]};
+const carHTML = n => { const [f,ord] = CAR[n], q = ord.length, im = t => ord.map((o,j)=>`<img src="img/car/${f}${t}${o}.webp" data-t="${t}" alt="Lámina ${j+1} del carrusel"${t==='c'&&!j?' class="on"':''} loading="lazy">`).join('');
   return `<div class="car" data-i="0" data-q="${q}" data-t="c">${im('c')}${im('s')}<div class="fmt"><button class="on" data-f="c">Feed</button><button data-f="s">Historias</button></div>
     <button class="cb pv0" data-d="-1" aria-label="Anterior">‹</button><button class="cb nx0" data-d="1" aria-label="Siguiente">›</button><div class="dt">${'<i></i>'.repeat(q)}</div></div>`; };
 const carShow = c => { const i = +c.dataset.i, t = c.dataset.t; c.classList.toggle('st', t==='s');
