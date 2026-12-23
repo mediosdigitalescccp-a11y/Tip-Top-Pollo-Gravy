@@ -589,7 +589,7 @@ window.addEventListener('error', function(e){
   b.textContent = 'Aviso técnico (' + window.TT_VER + '): ' + (e.message||'error') + (e.filename? ' · ' + e.filename.split('/').pop() + ':' + e.lineno : '');
 });
 </script>
-<script src="datos.js?v=2026122311c"></script>
+<script src="datos.js?v=2026122312c"></script>
 <script>
 (function(){
 const D = window.TT_DATA;
@@ -616,6 +616,7 @@ const campNameM = c => campName(c) + (/_NOV_/.test(c)?' · Nov':/_DIC_/.test(c)&
 const campColor = c => /_IG_/.test(c) ? C.ig : C.fb;
 const ICON = {
   inicio:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  kpivs:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
   resumen:'<path d="M12 14l4-4"/><path d="M3.3 19a9 9 0 1 1 17.4 0"/>',
   inversion:'<circle cx="9" cy="9" r="6"/><path d="M15.4 9.6a6 6 0 1 1-5.8 5.8"/>',
   portada:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
