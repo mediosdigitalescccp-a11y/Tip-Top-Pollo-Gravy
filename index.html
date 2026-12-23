@@ -589,7 +589,7 @@ window.addEventListener('error', function(e){
   b.textContent = 'Aviso técnico (' + window.TT_VER + '): ' + (e.message||'error') + (e.filename? ' · ' + e.filename.split('/').pop() + ':' + e.lineno : '');
 });
 </script>
-<script src="datos.js?v=2026122310c"></script>
+<script src="datos.js?v=2026122311c"></script>
 <script>
 (function(){
 const D = window.TT_DATA;
@@ -741,6 +741,7 @@ const shade = (hex, f) => { const n_ = parseInt(hex.slice(1),16); let r = n_>>16
 const gObs = new IntersectionObserver(es=>es.forEach(e=>{ if (e.isIntersecting){ e.target.dataset.seen = 1; e.target.classList.add('go'); gObs.unobserve(e.target); } }), {threshold:.25});
 let gid = 0;
 function gchart(el, o){
+  if (o._h0 == null) o._h0 = o.h || 270; el._o = o;
   const W = Math.max(el.clientWidth, 260), H = o.h || 270, L = 50, R = o.line ? 54 : 12, T = 22, B = 32;
   const nn = o.labels.length, bw = (W-L-R)/nn, bars = o.bars;
   const tot = o.labels.map((_,i)=>sum(bars, b=>b.vals[i]||0));
@@ -961,7 +962,7 @@ function drawGdn2(){
   gchart($('#g3'), {labels:labs, bars:[{n:'Usuarios únicos', c:'#167A59', vals:G.map(r=>r.uu)}], line:{n:'Frecuencia', c:'#E0A800', vals:G.map(r=>r.uu?r.imp/r.uu:null), fmt:x=>x.toFixed(1), fmtTip:x=>x.toFixed(2)}, fmt:k, lg:$('#lgG3')});
 }
 
-const getMeta = seg('#segMeta', drawMeta);
+const getMeta = seg('#segMeta', ()=>{ drawMeta(); if (typeof fitGc==='function') fitGc(); });
 
 function drawDumb(){
   const R_ = [
@@ -1180,7 +1181,15 @@ const getDet = seg('#segDet', drawDet);
 /* ---------- Render ---------- */
 function drawAll(){ [drawInv, drawDumb, drawMeta, drawCre, drawYt, drawYt2, drawGdn, drawGdn2, drawAud, drawHeat, drawDet].forEach(f=>{ try{ f(); }catch(e){ console.error(f.name, e); window.dispatchEvent(new ErrorEvent('error',{message:f.name+': '+e.message})); } }); }
 drawAll();
-let rt; addEventListener('resize', ()=>{ clearTimeout(rt); rt = setTimeout(()=>{ drawInv(); drawMeta(); drawYt(); drawYt2(); drawGdn(); drawGdn2(); drawAud(); drawCre(); }, 150); });
+// Cada gráfico crece hasta llenar su tarjeta cuando la vecina es más alta
+function fitGc(){
+  const els = [...document.querySelectorAll('.gc')].filter(e=>e._o);
+  els.forEach(e=>{ if (e._o.h !== e._o._h0){ e._o.h = e._o._h0; gchart(e, e._o); } });
+  const ex = els.map(e=>{ const c = e.closest('.card'); return c ? c.getBoundingClientRect().bottom - parseFloat(getComputedStyle(c).paddingBottom) - e.getBoundingClientRect().bottom : 0; });
+  els.forEach((e,i)=>{ if (ex[i] > 6){ e._o.h = e._o._h0 + Math.floor(ex[i]) - 4; gchart(e, e._o); } });
+}
+fitGc(); addEventListener('load', fitGc); document.fonts && document.fonts.ready.then(fitGc);
+let rt; addEventListener('resize', ()=>{ clearTimeout(rt); rt = setTimeout(()=>{ drawInv(); drawMeta(); drawYt(); drawYt2(); drawGdn(); drawGdn2(); drawAud(); drawCre(); fitGc(); }, 150); });
 })();
 </script>
 <!-- Decoración navideña -->
