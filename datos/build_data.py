@@ -67,6 +67,19 @@ def creativos(s, obj):
         d = sorted(x.pop('dias')); x.update(obj=obj, desde=d[0], hasta=d[-1]); out.append(x)
     return out
 meta_cre = creativos(17, 'Global') + creativos(55, 'Alcance') + creativos(93, 'Interacción')
+# Imágenes guardadas en img/cre (los enlaces de Facebook vencen). Mismo nombre con distinta pieza = tarjetas separadas;
+# mismo diseño en otro tamaño o recorte se unifica en una sola imagen.
+IMGMAP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'imgmap.json')))
+CANON = {'PPL_NUEVO_POLLO_ENTERO': 'img/cre/c01a1aea90a2.jpg', 'CARRUSEL_SORPRENDE_A_TU_FAMILIA': 'img/cre/afcca5c91a5b.jpg',
+         'BOOST_HACE_DE_TU_CENA': 'img/cre/309655b79ffb.jpg', 'VID_DESCURBE_NUEVO_POLLO': 'img/cre/123461ad2a4a.jpg'}
+_first = {}
+for x in meta_cre:
+    loc = IMGMAP.get(x['url'], '')
+    x['img'] = CANON.get(x['anuncio'], loc)
+    if x['img']: _first.setdefault(x['anuncio'], x['img'])
+for x in meta_cre:
+    if not x['img']: x['img'] = _first.get(x['anuncio'], '')
+for x in []: pass
 meta_dem = dict(total=dem(m, 26, 30, 34, 2), Alcance=dem(m, 64, 68, 72, 2), Interacción=dem(m, 102, 106, 110, 2))
 
 # ---------------- YouTube ----------------
@@ -81,7 +94,9 @@ for r in col(y, 14):
 yt_vd = sorted([[g(r,14), g(r,16), I(g(r,17)), I(g(r,19)), round(I(g(r,17))*N(g(r,18)),2)] for r in col(y,14)])
 # Títulos tal como aparecen en el canal de YouTube (Pollo Tip-Top)
 YT_TITULOS = {'6omKnbuT1eo': 'Que bien sabe la Navidad', 'U2xlBwKhSPg': 'Nuevo sabor',
-              '03FzfMuatpI': 'Hack para ser el mejor chef esta temporada', 'np9cANWkb94': 'NUEVO POLLO ENTERO SABOR GRAVY I TIP-TOP🎄'}
+              '03FzfMuatpI': 'Hack para ser el mejor chef esta temporada', 'np9cANWkb94': 'NUEVO POLLO ENTERO SABOR GRAVY I TIP-TOP🎄',
+              'heQiAqr_VrA': 'La Navidad sabe al Nuevo Pollo Entero Tip-Top Sabor Gravy 🎄', 'm2OUqInz2uU': 'Nuevo Pollo Entero Sabor Gravy🎄',
+              'wQ1AJD9twko': '¡Qué bien sabe la Navidad con Pollo Tip-Top!🎄'}
 yt_vid = []
 for v in vt.values():
     d = sorted(v.pop('dias')); v.update(costo=round(v['costo'], 2), desde=d[0], hasta=d[-1], titulo=YT_TITULOS.get(v['id'], 'Video ' + v['id'])); yt_vid.append(v)

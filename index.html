@@ -100,9 +100,12 @@ img{display:block;max-width:100%}
 .tilt .st span{font-size:11px;font-weight:700;color:var(--cafe2)}
 .periodo{display:none}
 /* Tarjetas de creativos */
-.ads{display:grid;gap:14px;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr))}
+.ads{display:flex;flex-wrap:wrap;gap:14px}
+.ads>.ad{flex:0 0 calc((100% - (var(--n,4) - 1)*14px)/var(--n,4))}
+.ads>.note{flex:1 1 100%}
+.ad.wide .ph img{object-fit:contain}
 .ad{background:#fff;border:1px solid var(--linea);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.ad .ph{position:relative;aspect-ratio:1;background:var(--crema2);overflow:hidden}
+.ad .ph{position:relative;aspect-ratio:var(--ar,1);background:var(--crema2);overflow:hidden}
 .ad .ph img{width:100%;height:100%;object-fit:cover}
 .ad .ph .rk{position:absolute;left:10px;top:10px;background:rgba(34,17,12,.85);color:#fff;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px}
 .ad .ph .pv{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(34,17,12,.8);display:grid;place-items:center}
@@ -151,6 +154,17 @@ section{padding:46px 0 8px;scroll-margin-top:10px}
 .note{font-size:11.5px;color:var(--cafe2);margin-top:12px;line-height:1.45}
 
 /* KPI */
+.kv{padding:18px;display:flex;flex-direction:column;gap:10px}
+.kv .tp{display:flex;align-items:center;gap:10px}
+.kv .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.kv .ic svg{width:20px;height:20px}
+.kv .l{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--cafe2);line-height:1.3}
+.kv .v{font-size:clamp(22px,2.1vw,30px);font-weight:900;color:var(--cafe);letter-spacing:-.02em}
+.kv .bar{height:12px;border-radius:99px;background:rgba(200,16,46,.08);overflow:hidden}
+.kv .bar i{display:block;height:100%;border-radius:99px}
+.kv .ft{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--cafe2)}
+.kv .ft b{font-weight:900}
+.kv .d{font-size:11.5px;color:var(--cafe2);line-height:1.4;margin-top:auto}
 .kpi{padding:18px 18px 16px;position:relative;overflow:hidden}
 .kpi .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;margin-bottom:12px}
 .kpi .ic svg{width:18px;height:18px}
@@ -433,9 +447,15 @@ footer div{text-align:center;text-align-last:center}
     <div class="grid" id="reach" style="margin-top:18px"></div>
   </section>
 
+  <!-- 2 · KPIs -->
+  <section id="kpivs">
+    <div class="sh"><div class="t"><div class="n">02</div><div><h2>KPIs vs resultados</h2><p>Resultados proyectados en el plan frente a lo logrado a la fecha</p></div></div></div>
+    <div class="grid g4" id="kpv"></div>
+  </section>
+
   <!-- 2 · INVERSIÓN -->
   <section id="inversion">
-    <div class="sh"><div class="t"><div class="n">02</div><div><h2>Inversión y entrega</h2><p>Cómo se distribuyó la pauta día a día y entre medios</p></div></div>
+    <div class="sh"><div class="t"><div class="n">03</div><div><h2>Inversión y entrega</h2><p>Cómo se distribuyó la pauta día a día y entre medios</p></div></div>
       <div class="seg dark" id="segInv"><button class="on" data-v="costo">Inversión</button><button data-v="imp">Impresiones</button></div></div>
     <div class="grid">
       <div class="card"><div class="head"><div><h3>Distribución</h3><div class="sub" id="donInvSub">Participación por medio</div></div>
@@ -448,7 +468,7 @@ footer div{text-align:center;text-align-last:center}
 
   <!-- 3 · META -->
   <section id="meta">
-    <div class="sh"><div class="t"><div class="n">03</div><div><h2><img class="lgo" style="width:30px;height:30px;margin-right:8px;background:#fff;border-radius:8px;padding:3px" src="img/logo_meta.png?v=2" alt="">Meta · alcance e interacción</h2><p>Cada objetivo dividido por plataforma para comparar eficiencias</p></div></div></div>
+    <div class="sh"><div class="t"><div class="n">04</div><div><h2><img class="lgo" style="width:30px;height:30px;margin-right:8px;background:#fff;border-radius:8px;padding:3px" src="img/logo_meta.png?v=2" alt="">Meta · alcance e interacción</h2><p>Cada objetivo dividido por plataforma para comparar eficiencias</p></div></div></div>
     <div class="grid">
       <div class="card"><div class="head"><div><h3>Facebook vs. Instagram</h3><div class="sub">Comparativo de eficiencia por objetivo</div></div></div>
         <div class="db" id="dumb"></div></div>
@@ -475,7 +495,7 @@ footer div{text-align:center;text-align-last:center}
 
   <!-- 4 · CREATIVOS META -->
   <section id="creativos">
-    <div class="sh"><div class="t"><div class="n">04</div><div><h2><img class="lgo" style="width:30px;height:30px;margin-right:8px;background:#fff;border-radius:8px;padding:3px" src="img/logo_meta.png?v=2" alt="">Creativos de Meta</h2><p>Campaña global, por objetivo y por plataforma</p></div></div></div>
+    <div class="sh"><div class="t"><div class="n">05</div><div><h2><img class="lgo" style="width:30px;height:30px;margin-right:8px;background:#fff;border-radius:8px;padding:3px" src="img/logo_meta.png?v=2" alt="">Creativos de Meta</h2><p>Campaña global, por objetivo y por plataforma</p></div></div></div>
     <div class="ctrl crc">
       <div class="cg"><span>Vista</span><div class="seg dark" id="segCreObj"><button class="on" data-v="Global">Global</button><button data-v="Alcance">Objetivo alcance</button><button data-v="Interacción">Objetivo interacción</button></div></div>
       <div class="cg"><span>Plataforma</span><div class="seg dark" id="segCrePlat"><button class="on" data-v="all">Todas</button><button data-v="facebook">Facebook</button><button data-v="instagram">Instagram</button></div></div>
@@ -492,7 +512,7 @@ footer div{text-align:center;text-align-last:center}
 
   <!-- 5 · YOUTUBE -->
   <section id="youtube">
-    <div class="sh"><div class="t"><div class="n">05</div><div><h2><span style="display:inline-block;width:30px;height:30px;margin-right:8px;vertical-align:-5px" id="ytH"></span>YouTube</h2><p>Vistas, costo por vista y desempeño de cada video</p></div></div></div>
+    <div class="sh"><div class="t"><div class="n">06</div><div><h2><span style="display:inline-block;width:30px;height:30px;margin-right:8px;vertical-align:-5px" id="ytH"></span>YouTube</h2><p>Vistas, costo por vista y desempeño de cada video</p></div></div></div>
     <div class="grid">
       <div class="card s2"><div class="head"><div><h3>Vistas diarias y costo por vista</h3><div class="sub">Barras: vistas · Línea: CPV</div></div></div>
         <div class="lg" id="lgYt"></div><div class="chart" id="dayYt"></div></div>
@@ -510,7 +530,7 @@ footer div{text-align:center;text-align-last:center}
 
   <!-- 6 · DISPLAY -->
   <section id="display">
-    <div class="sh"><div class="t"><div class="n">06</div><div><h2><img class="lgo" style="width:30px;height:30px;margin-right:8px;background:#fff;border-radius:8px;padding:3px" src="img/logo_google.png" alt="">Display</h2><p>Formatos, clics y entrega diaria en la red de Google</p></div></div></div>
+    <div class="sh"><div class="t"><div class="n">07</div><div><h2><img class="lgo" style="width:30px;height:30px;margin-right:8px;background:#fff;border-radius:8px;padding:3px" src="img/logo_google.png" alt="">Display</h2><p>Formatos, clics y entrega diaria en la red de Google</p></div></div></div>
     <div class="grid">
       <div class="card r2"><div class="head"><div><h3>CTR por formato</h3><div class="sub">Top 10 formatos con más de 3,000 impresiones. La línea marca el CTR promedio.</div></div></div>
         <div class="body"><div class="hb" id="gdnCtr" style="--lw:96px;--vw:62px;gap:16px"></div></div></div>
@@ -527,7 +547,7 @@ footer div{text-align:center;text-align-last:center}
 
   <!-- 7 · AUDIENCIA -->
   <section id="audiencia">
-    <div class="sh"><div class="t"><div class="n">07</div><div><h2>Audiencia</h2><p id="audSub">Perfil del alcance</p></div></div>
+    <div class="sh"><div class="t"><div class="n">08</div><div><h2>Audiencia</h2><p id="audSub">Perfil del alcance</p></div></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end"><div class="seg dark" id="segAudM"><button class="on" data-v="total">Global</button><button data-v="Alcance">Alcance</button><button data-v="Interacción">Interacción</button></div><div class="seg dark" id="segAud"><button class="on" data-v="meta">Meta</button><button data-v="yt">YouTube</button><button data-v="gdn">Display</button></div></div></div>
     <div class="grid">
       <div class="card"><div class="head"><div><h3>Género</h3><div class="sub" id="audMet1"></div></div></div><div class="body"><div class="donutw" id="audGen"></div></div></div>
@@ -540,13 +560,13 @@ footer div{text-align:center;text-align-last:center}
 
   <!-- 8 · APRENDIZAJES -->
   <section id="aprendizajes">
-    <div class="sh"><div class="t"><div class="n">08</div><div><h2>Hallazgos estratégicos</h2><p>Aprendizajes y oportunidades para optimizar la pauta en lo que resta de la campaña</p></div></div></div>
+    <div class="sh"><div class="t"><div class="n">09</div><div><h2>Hallazgos estratégicos</h2><p>Aprendizajes de la campaña de temporada para seguir creciendo con Pollo Tip-Top</p></div></div></div>
     <div class="grid" id="learn"></div>
   </section>
 
   <!-- 9 · DETALLE -->
   <section id="detalle">
-    <div class="sh"><div class="t"><div class="n">09</div><div><h2>Detalle diario</h2><p>Datos por día y campaña</p></div></div>
+    <div class="sh"><div class="t"><div class="n">10</div><div><h2>Detalle diario</h2><p>Datos por día y campaña</p></div></div>
       <div class="seg dark" id="segDet"><button class="on" data-v="meta">Meta</button><button data-v="yt">YouTube</button><button data-v="gdn">Display</button></div></div>
     <div class="card"><div class="tw"><table class="dt" id="det"></table></div>
       <div class="note">El alcance y los usuarios únicos no se suman entre días ni entre campañas: el total reportado corresponde al dato deduplicado de la plataforma.</div></div>
@@ -569,7 +589,7 @@ window.addEventListener('error', function(e){
   b.textContent = 'Aviso técnico (' + window.TT_VER + '): ' + (e.message||'error') + (e.filename? ' · ' + e.filename.split('/').pop() + ':' + e.lineno : '');
 });
 </script>
-<script src="datos.js?v=20261205c"></script>
+<script src="datos.js?v=2026122309c"></script>
 <script>
 (function(){
 const D = window.TT_DATA;
@@ -809,7 +829,7 @@ const IMG = (src, label) => src ? `<img src="${src}" alt="" referrerpolicy="no-r
 })();
 
 /* ---------- Dock ---------- */
-const SECS = [['portada','Inicio'],['resumen','Resumen'],['inversion','Inversión'],['meta','Meta'],['creativos','Piezas'],['youtube','YouTube'],['display','Display'],['audiencia','Audiencia'],['aprendizajes','Hallazgos'],['detalle','Detalle']];
+const SECS = [['portada','Inicio'],['resumen','Resumen'],['kpivs','KPIs'],['inversion','Inversión'],['meta','Meta'],['creativos','Piezas'],['youtube','YouTube'],['display','Display'],['audiencia','Audiencia'],['aprendizajes','Hallazgos'],['detalle','Detalle']];
 const dock = $('#dock');
 dock.innerHTML = SECS.map(([id,l])=>`<a href="#${id}" data-s="${id}">${svgI(id)}<span>${l}</span></a>`).join('');
 const setOn = id => dock.querySelectorAll('a').forEach(a=>{ const on = a.dataset.s===id; if (on && !a.classList.contains('on')) a.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'}); a.classList.toggle('on', on); });
@@ -828,6 +848,16 @@ const KP = [
   ['target', C.fb, k(thru), 'ThruPlay Meta', `Reproducciones completas o de 15 s en Meta`]
 ];
 $('#kpis').innerHTML = KP.map(([ic,c,v,l,d])=>`<div class="card kpi"><div class="ic" style="background:${c}1F">${svgI(ic,c)}</div><div class="v">${v}</div><div class="l">${l}</div><div class="d">${d}</div></div>`).join('');
+const mClics = Math.round(M.reduce((x,r)=>x+r.imp*r.ctr/100,0)), clT = mClics + sum(D.yt.diario,'clics') + clics, impT = imp.meta+imp.yt+imp.gdn;
+const KV = [
+  ['target', C.fb, 'Alcance social', D.meta.res.total.alcance, 1000000, `Alcance total de Meta (Facebook e Instagram), con frecuencia ${D.meta.res.total.frec.toFixed(2)}`],
+  ['heart', C.int, 'Interacciones', inter, 960870, `Interacciones en Facebook e Instagram`],
+  ['eye', C.nar, 'Impresiones', impT, 5843480, `Meta, YouTube y Display`],
+  ['click', C.gdn, 'Clics', clT, 73044, `Meta ${n(mClics)} · YouTube ${n(sum(D.yt.diario,'clics'))} · Display ${n(clics)}`]
+];
+$('#kpv').innerHTML = KV.map(([ic,c,l,v,meta,d])=>{ const p = v/meta; return `<div class="card kv"><div class="tp"><div class="ic" style="background:${c}1F">${svgI(ic,c)}</div><div class="l">${l}</div></div>
+  <div class="v">${n(v)}</div><div class="bar"><i style="width:${Math.min(100,p*100)}%;background:${c}"></i></div>
+  <div class="ft"><span>KPI: ${n(meta)}</span><b style="color:${c}">${pct(p)}</b></div><div class="d">${d}</div></div>`; }).join('');
 const RCH = [
   ['Meta', C.fb, LOGO.meta, D.meta.res.total.alcance, 'Alcance', D.meta.res.total.frec, D.meta.res.total.cpm, `${fd(rM[0])} – ${fd(rM[1])}`],
   ['YouTube', C.yt, LOGO.yt, D.yt.res.alcance, 'Usuarios únicos', D.yt.res.frec, D.yt.res.cpm, `${fd(rY[0])} – ${fd(rY[1])}`],
@@ -954,9 +984,9 @@ const FMTC = {Video:C.rojo, Carrusel:'#B8860B', Imagen:C.nar, Publicación:'#7A5
 const fmtOf = s => /(^|_)VID_/.test(s) ? 'Video' : /CARRUSEL/.test(s) ? 'Carrusel' : /^BOOST_/.test(s) ? 'Publicación' : 'Imagen';
 function adsOf(obj, plat){
   const ag = {};
-  D.meta.cre.filter(c=>c.obj===obj && (plat==='all' || c.ubic===plat)).forEach(c=>{ const kk = c.anuncio.trim(); const a = ag[kk] = ag[kk] || {n:kk, imp:0, inter:0, ub:{}, rc:{}, url:'', desde:c.desde, hasta:c.hasta};
+  D.meta.cre.filter(c=>c.obj===obj && (plat==='all' || c.ubic===plat)).forEach(c=>{ const kk = c.anuncio.trim() + '|' + (c.img||''); const a = ag[kk] = ag[kk] || {n:c.anuncio.trim(), imp:0, inter:0, ub:{}, rc:{}, url:'', desde:c.desde, hasta:c.hasta};
     a.imp += c.imp; a.inter += c.inter; a.ub[c.ubic] = (a.ub[c.ubic]||0)+c.imp; a.rc[c.ubic] = Math.max(a.rc[c.ubic]||0, c.alc);
-    if (!a.url && c.url) a.url = c.url; if (c.desde<a.desde) a.desde = c.desde; if (c.hasta>a.hasta) a.hasta = c.hasta; });
+    if (!a.url) a.url = c.img || c.url; if (c.desde<a.desde) a.desde = c.desde; if (c.hasta>a.hasta) a.hasta = c.hasta; });
   return Object.values(ag).filter(a=>a.imp||a.inter).map(a=>({...a, er:a.imp?a.inter/a.imp:0, alc:Math.max(0,...Object.values(a.rc))}));
 }
 function adCard(a, i, plat){
@@ -973,9 +1003,12 @@ const PLN = {all:'todas las plataformas', facebook:'Facebook', instagram:'Instag
 function drawCre(){
   const met = getCreMet(), obj = getCreObj(), plat = getCrePlat();
   const L_ = adsOf(obj, plat).sort((a,b)=>b[met]-a[met]);
-  const cols = L_.length<=6 ? Math.max(L_.length,1) : (L_.length%4===0 ? 4 : L_.length%5===0 ? 5 : L_.length%3===0 ? 3 : 4);
-  $('#adsCre').style.setProperty('--cols', innerWidth<860 ? 2 : cols);
+  const N = L_.length, opts = innerWidth<860 ? [2] : N<=5 ? [Math.max(N,1)] : [4,5,3];
+  const cols = opts.reduce((b,c)=>{ const r = N%c; const sc = r ? c-r : 0; return sc < b.sc ? {c, sc} : b; }, {c:opts[0], sc:99}).c;
+  const rem = N % cols, cut = rem ? N - rem : N;
   $('#adsCre').innerHTML = L_.map((a,i)=>adCard(a,i,plat)).join('') || '<div class="note">Sin anuncios con resultados en esta selección.</div>';
+  [...$('#adsCre').children].forEach((el,i)=>{ if (!el.classList.contains('ad')) return; const last = i >= cut; el.style.setProperty('--n', last?rem:cols); el.classList.toggle('wide', last);
+    el.querySelector('.ph').style.setProperty('--ar', last ? (cols/rem).toFixed(3) : 1); });
   $('#creDot').style.background = OBJC[obj]; $('#creTit').textContent = OBJN[obj]+' · '+PLN[plat];
   const ti = sum(L_,'imp'), tin = sum(L_,'inter');
   const mR = M.filter(r=>(obj==='Global'||r.obj===obj) && (plat==='all' || r.plat.toLowerCase()===plat));
@@ -1090,25 +1123,29 @@ const getAudM = seg('#segAudM', drawAud);
   G.filter(r=>r.f<D.actualizado).forEach(r=>{ const w = new Date(r.f+'T12:00:00').getDay(); const o = gw[w] = gw[w] || {c:0,i:0}; o.c += r.clics; o.i += r.imp; });
   const gwBest = Object.entries(gw).sort((a,b)=>b[1].c/b[1].i-a[1].c/a[1].i)[0];
   const ga = D.gdn.dem.edad.filter(r=>r[0]!=='Sin dato'), gaBest = ga.slice().sort((a,b)=>b[2]/b[1]-a[2]/a[1]).slice(0,2).map(r=>r[0]).sort().map(x=>x.replace('-',' a '));
+  const iNov = sm(r=>r.f<'2026-12','inter'), iDic = sm(r=>r.f>='2026-12','inter'), mCosto = cA + cI;
+  const edI = D.meta.dem['Interacción'].edad.filter(r=>r[0]!=='Sin dato'), edA = D.meta.dem['Alcance'].edad.filter(r=>r[0]!=='Sin dato');
+  const o45 = a => sum(a.filter(r=>['45-54','55-64','65+'].includes(r[0])), r=>r[1])/sum(a, r=>r[1]);
+  const vertAll = gs.filter(c=>isVert(c.nombre)), horAll = gs.filter(c=>!isVert(c.nombre));
   const L_ = [
-    [C.rojo, 'Alcance e interacción',
-      `La campaña de alcance construyó la base de cobertura: un alcance de <b>${n(rA.alcance)}</b> con frecuencia de <b>${rA.frec.toFixed(2)}</b> y CPM de <b>${usd(rA.cpm)}</b>. La de interacción, con solo el <b>${pct(cI/(cA+cI),0)}</b> de la inversión de Meta, genera el <b>${pct(iI/(iA+iI),0)}</b> de las interacciones a <b>${usd(cI/iI,4)}</b> por interacción.`,
-      'Mantener alcance como base de frecuencia y subir de forma gradual el peso de interacción, que hoy entrega el menor costo por resultado de la campaña.'],
-    [C.ig, 'Plataforma',
-      `Facebook compra la cobertura más eficiente (CPM <b>${usd(gAF.cpm)}</b>) y lidera la interacción con una tasa de <b>${pct(gIF.er,0)}</b>. Instagram concentra el consumo de video: en alcance suma <b>${n(rpIG)}</b> reproducciones, <b>${(rpIG/rpFB).toFixed(1)}</b> veces las de Facebook, y su tasa de interacción duplica la de Facebook (<b>${pct(gAI.er,2)}</b> frente a <b>${pct(gAF.er,2)}</b>).`,
-      'Dar más peso a Instagram en los anuncios de video del objetivo alcance y mantener a Facebook como base de cobertura y de interacción de bajo costo.'],
-    [C.int, 'Formato',
-      `En la campaña de alcance, los anuncios de video reciben el <b>${pct(vImp,0)}</b> de las impresiones y generan el <b>${pct(vInt,0)}</b> de las interacciones, con una tasa de <b>${pct(vEr,2)}</b> frente a <b>${pct(imEr,2)}</b> de la imagen. La imagen aporta la cobertura: <b>${pct(imImp,0)}</b> de las impresiones a muy bajo costo.`,
-      'Subir el peso de inversión de los anuncios de video dentro de alcance y dejar la imagen para cobertura y recordación del empaque.'],
-    [C.yt, 'YouTube',
-      `<b>“${yv.titulo}”</b> concentra el <b>${pct(yv.views/vTot,0)}</b> de las views con un VTR de <b>${pct(yv.views/yv.imp)}</b> y un CPV de <b>${usd(yv.costo/yv.views,4)}</b>. <b>“${yAlt.titulo}”</b> trabaja como formato de alcance: aporta el <b>${pct(yAlt.imp/ytImp,0)}</b> de las impresiones y lleva la campaña a <b>${n(D.yt.res.alcance)}</b> usuarios únicos. En diciembre el CPV bajó un <b>${pct(1-ytCPVd/ytCPVn5,0)}</b> frente al cierre de noviembre.`,
-      `Rotar el presupuesto de views hacia “${yv.titulo}”, mantener “${yAlt.titulo}” para frecuencia${nuevos.length?' y evaluar los videos nuevos al cumplir su primera semana para definir su peso':''}.`],
-    [C.gdn, 'Display',
-      `Los cinco banners con mejor respuesta (${g5.map(c=>c.nombre).join(', ')}) logran un CTR de <b>${pct(ctrOf(g5),2)}</b>, <b>${(ctrOf(g5)/ctrOf(b5)).toFixed(1)}</b> veces el de los cinco más bajos (${pct(ctrOf(b5),2)}). El <b>${DOW[gwBest[0]]}</b> es el día con mejor CTR (<b>${pct(gwBest[1].c/gwBest[1].i,2)}</b>).`,
-      `Rotar el presupuesto hacia los tamaños ganadores y reforzar la inversión los ${/s$/.test(DOW[gwBest[0]])?DOW[gwBest[0]]:DOW[gwBest[0]]+'s'}, antes de las compras del fin de semana.`],
-    [C.alc, 'Audiencia',
-      `El núcleo de Meta es de <b>18 a 34</b> años (<b>${pct(y1834,0)}</b> del alcance) y en la campaña de interacción las mujeres llegan al <b>${pct(mujI,0)}</b>. En Display, los públicos de <b>${gaBest.join(' y ')}</b> años tienen el mejor CTR. El <b>${pct(1-mga,0)}</b> del alcance está fuera de Managua, encabezado por ${rg.slice().sort((a,b)=>b[1]-a[1]).filter(r=>r[0]!=='Managua').slice(0,3).map(r=>r[0]).join(', ').replace(/, ([^,]*)$/,' y $1')}.`,
-      `Abrir conjuntos de interacción para mujeres, ajustar pujas de Display hacia ${gaBest.join(' y ')} años y asignar presupuesto propio a los departamentos de mayor alcance.`]
+    [C.rojo, 'Dos objetivos que se complementan',
+      `La campaña de alcance construyó la presencia del lanzamiento: <b>${n(rA.alcance)}</b> usuarios alcanzados con frecuencia de <b>${rA.frec.toFixed(2)}</b> y CPM de <b>${usd(rA.cpm)}</b>. Al activarse en diciembre, la campaña de interacción multiplicó la conversación: con el <b>${pct(cI/mCosto,0)}</b> de la inversión de Meta generó el <b>${pct(iI/(iA+iI),0)}</b> de las interacciones, a <b>${usd(cI/iI,4)}</b> cada una, y llevó las interacciones de <b>${n(iNov)}</b> en noviembre a <b>${n(iDic)}</b> en diciembre.`,
+      'En próximas campañas de temporada, activar ambos objetivos desde el lanzamiento para sumar conversación a la cobertura desde la primera semana.'],
+    [C.ig, 'Cada plataforma con su rol',
+      `Facebook aportó la cobertura más eficiente, con un CPM de <b>${usd(gAF.cpm)}</b> en alcance, y lideró la interacción con una tasa de <b>${pct(gIF.er,0)}</b>. Instagram fue la vitrina del video: en alcance sumó <b>${n(rpIG)}</b> reproducciones, <b>${(rpIG/rpFB).toFixed(1)}</b> veces las de Facebook, con una tasa de interacción de <b>${pct(gAI.er,2)}</b>.`,
+      'Planificar futuros lanzamientos con esta división de roles: Facebook para cobertura y conversación, e Instagram para el consumo de video.'],
+    [C.int, 'El video impulsa la respuesta',
+      `En la campaña de alcance, los anuncios de video recibieron el <b>${pct(vImp,0)}</b> de las impresiones y generaron el <b>${pct(vInt,0)}</b> de las interacciones, con una tasa de <b>${pct(vEr,2)}</b> frente a <b>${pct(imEr,2)}</b> de la imagen. La imagen cumplió su papel de cobertura y recordación del empaque con el <b>${pct(imImp,0)}</b> de las impresiones.`,
+      'Tomar esta proporción entre video e imagen como referencia al planificar la mezcla de formatos de las próximas campañas de temporada.'],
+    [C.yt, 'YouTube: producto y temporada',
+      `<b>“${yv.titulo}”</b> concentró el <b>${pct(yv.views/vTot,0)}</b> de las views, con un VTR de <b>${pct(yv.views/yv.imp)}</b> y un CPV de <b>${usd(yv.costo/yv.views,4)}</b>: el mensaje de producto fue el que más retuvo la atención. <b>“${yAlt.titulo}”</b> trabajó como pieza de alcance, con el <b>${pct(yAlt.imp/ytImp,0)}</b> de las impresiones, y llevó la campaña a <b>${n(D.yt.res.alcance)}</b> usuarios únicos.`,
+      'Repetir en próximas campañas la dupla de una pieza de producto para views y una de temporada para cobertura, que aquí demostró funcionar.'],
+    [C.gdn, 'Display: formatos verticales al frente',
+      `Display sumó <b>${n(gClics)}</b> clics con un CTR de <b>${pct(gClics/sum(G,'imp'),2)}</b> y un CPC de <b>${usd(gCosto/gClics,3)}</b>. Los formatos verticales lideraron la respuesta: ${vertAll.slice(0,3).map(c=>c.nombre).join(', ').replace(/, ([^,]*)$/,' y $1')} superaron el <b>${pct(ctrOf(vertAll.slice(0,3)),2)}</b> de CTR, <b>${(ctrOf(vertAll)/ctrOf(horAll)).toFixed(1)}</b> veces el de los tamaños horizontales.`,
+      'Priorizar los tamaños verticales al construir el set de banners de las próximas campañas de temporada.'],
+    [C.alc, 'Audiencia: jóvenes y hogares',
+      `La campaña de alcance conectó con el público joven: el <b>${pct(1-o45(edA),0)}</b> de su alcance tiene menos de 45 años. La de interacción sumó a los hogares: el <b>${pct(o45(edI),0)}</b> de su alcance tiene 45 años o más y las mujeres llegan al <b>${pct(mujI,0)}</b>. El <b>${pct(1-mga,0)}</b> del alcance de Meta está fuera de Managua, encabezado por ${rg.slice().sort((a,b)=>b[1]-a[1]).filter(r=>r[0]!=='Managua').slice(0,3).map(r=>r[0]).join(', ').replace(/, ([^,]*)$/,' y $1')}.`,
+      'Diseñar las audiencias de futuras campañas de temporada con esta lógica: jóvenes para cobertura y hogares para conversación, con presencia nacional.']
   ];
   ICON.users = ICON.audiencia;
   $('#learn').innerHTML = L_.map(([c,tg,p,r])=>`<div class="card fnd" style="--c:${c}"><small>${tg}</small><p>${p}</p><p class="op"><b>Oportunidad:</b> ${r}</p></div>`).join('');
